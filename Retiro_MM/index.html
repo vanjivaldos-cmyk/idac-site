@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="theme-color" content="#B4266B">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Retiro de Mulheres IDAC 2027</title>
+<meta name="description" content="Inscrições para o Retiro de Mulheres da Igreja de Deus Águas Claras, de 24 a 26 de setembro de 2027, na Chácara Shekinah (DF).">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,300;1,9..144,400&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/estilo.css">
+</head>
+<body class="home">
+
+<header class="hero">
+  <svg class="veu" aria-hidden="true" viewBox="0 0 700 640" preserveAspectRatio="xMaxYMid slice">
+    <path d="M 120 700 C 140 420, 330 170, 760 90" fill="none" stroke="#D94C90" stroke-width="74" stroke-linecap="round" opacity=".9"/>
+    <path d="M 250 720 C 270 500, 430 300, 780 240" fill="none" stroke="#E87AAE" stroke-width="40" stroke-linecap="round" opacity=".55"/>
+    <path d="M 360 740 C 380 580, 520 430, 800 390" fill="none" stroke="#F6C3DA" stroke-width="26" stroke-linecap="round" opacity=".2"/>
+    <path d="M 20 690 C 40 330, 260 40, 740 -40" fill="none" stroke="#931553" stroke-width="30" stroke-linecap="round" opacity=".8"/>
+  </svg>
+  <div class="hero-topo">
+    <a id="lnk-voltar" href="https://idac.bsb.br">
+      <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+      Voltar ao site
+    </a>
+  </div>
+  <div class="hero-corpo">
+    <div class="hero-texto">
+      <p class="sobretitulo"><span aria-hidden="true"></span>Ficha de inscrição</p>
+      <h1><span class="h1-linha1">Retiro de</span>Mulheres <em>2027</em></h1>
+      <div class="hero-botoes">
+        <span class="btn btn-branco" aria-disabled="true">Inscrições abrem em breve</span>
+        <a class="btn btn-contorno" href="#antes">Regras e cancelamento</a>
+      </div>
+    </div>
+    <div class="hero-logos">
+      <img class="logo-mm-grande" src="brand/logo_ministerio_mulher_branco.svg" alt="Ministério da Mulher" width="692" height="325">
+      <img class="logo-idac-3d" src="brand/logo_idac_3d.png" alt="Igreja de Deus Águas Claras (IDAC)" width="800" height="877">
+    </div>
+  </div>
+</header>
+
+<main class="home-main">
+  <div id="aviso-config" class="aviso-config oculto"></div>
+
+  <section class="fatos" aria-label="Informações do retiro">
+    <div class="fato">
+      <small>Data</small>
+      <strong class="fato-grande">24 a 26</strong>
+      <span class="fato-sub">setembro de 2027</span>
+      <div class="dias" aria-hidden="true">
+        <span><i>SEX</i><b>24</b></span><span><i>SÁB</i><b>25</b></span><span><i>DOM</i><b>26</b></span>
+      </div>
+    </div>
+    <div class="fato">
+      <small>Local</small>
+      <span class="fato-pre">Chácara</span>
+      <strong class="fato-medio">Shekinah</strong>
+      <span class="fato-sub">Distrito Federal</span>
+      <a class="fato-mapa" href="https://www.google.com/maps/search/?api=1&amp;query=Ch%C3%A1cara+Shekinah+Jardim+Bot%C3%A2nico&amp;query_place_id=ChIJ-7R3AKEgWpMRVj2IuydKULc" target="_blank" rel="noopener">
+        <span class="fato-mapa-ic"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span>
+        Ver no mapa ↗
+      </a>
+    </div>
+    <div class="fato fato-preco" id="inscricao">
+      <div class="fato-preco-topo"><small>Inscrição</small><span id="txt-vagas" class="fato-vagas"></span></div>
+      <strong class="preco"><span>R$</span>550<span>,00</span></strong>
+      <ul class="fato-lista">
+        <li>À vista no Pix</li>
+        <li id="txt-pix-mensal">Pix mensal em parcelas</li>
+        <li id="txt-cartao">Cartão: R$ 573 em até 9x, sem juros da IDAC</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="cartao" id="antes">
+    <div class="painel" style="display:flex;flex-direction:column;gap:22px">
+      <div class="passo">Antes de se inscrever</div>
+      <h2>Leia as <em>regras</em> e a política de cancelamento</h2>
+      <p class="nota" style="font-size:15px">O aceite das duas é obrigatório na ficha de inscrição. O retiro é exclusivo para mulheres acima de 18 anos e não é permitida a entrada de crianças ou bebês na chácara.</p>
+      <div class="links-docs">
+        <div class="link-doc"><a href="regras/">Regras de Participação e Convivência</a><p class="ajuda" data-info>Inscrição, acesso à chácara, convivência e cuidados durante o retiro.</p></div>
+        <div class="link-doc"><a href="canc/">Política de Cancelamento e Reembolso</a><p class="ajuda" data-info>Prazos, multas, arrependimento e como pedir o cancelamento.</p></div>
+      </div>
+      <div class="botoes">
+        <span class="btn btn-principal" aria-disabled="true">Inscrições abrem em breve</span>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="rodape">
+  <p class="rodape-curto">Inscrição oficial só por este site.</p>
+  <div class="ajuda" data-info><p class="contato-coord"></p></div>
+  <p class="contato-curto"></p>
+</footer>
+
+<script src="assets/config.js"></script>
+<script src="assets/comum.js"></script>
+<script>
+{
+  const C = window.CONFIG;
+  document.getElementById("lnk-voltar").href = C.site;
+  RM.preencheContato(C);
+  document.getElementById("txt-vagas").textContent = RM.pendente(C.vagas) ? "Vagas limitadas" : "Vagas limitadas: " + C.vagas;
+  {
+    const nc = RM.maxParcelasPix(C);
+    const el = document.getElementById("txt-cartao");
+    el.textContent = nc <= 1 ? "Cartão: " + RM.brl(C.valorCartao) + " à vista"
+                             : "Cartão: " + RM.brl(C.valorCartao).replace(",00", "") + " em até " + nc + "x, sem juros da IDAC";
+  }
+  /* Pix mensal: o número de parcelas cai com o tempo, porque a última vence até 10/09/2027.
+     Mostra o máximo de hoje e até quando ele vale. */
+  {
+    const hoje = new Date(); hoje.setHours(12, 0, 0, 0);
+    const n = RM.maxParcelasPix(C, hoje);
+    const el = document.getElementById("txt-pix-mensal");
+    if (n <= 1) el.remove();
+    else {
+      let d = new Date(hoje);
+      for (let i = 0; i < 400; i++) { const p = new Date(d); p.setDate(p.getDate() + 1); if (RM.maxParcelasPix(C, p) !== n) break; d = p; }
+      el.textContent = "Pix mensal em até " + n + "x, para inscrições até " + d.toLocaleDateString("pt-BR", { day: "2-digit", month: "2-digit" });
+      const dica = document.createElement("span"); dica.className = "fato-dica";
+      dica.textContent = "Depois, uma parcela a menos a cada mês, para quitar até 10/09/2027.";
+      el.appendChild(dica);
+    }
+  }
+  RM.mostrarAviso(document.getElementById("aviso-config"),
+    RM.pendencias(C, ["vagas","canalOficial","canalLgpd","chavePix","recebedor","whatsapp","plataformaCartao","firebase.projectId"]),
+    "Não divulgue o endereço antes de resolver.");
+}
+</script>
+</body>
+</html>
