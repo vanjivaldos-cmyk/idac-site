@@ -333,7 +333,9 @@ body.home{background:var(--fundo)}
 .clausula-destaque h3{margin:0 0 8px;font-size:17px;color:var(--destaque)}
 .clausula-destaque p{margin:0 0 8px;font-weight:600;color:#1b1b1b}
 .clausula-destaque p:last-child{margin-bottom:0}
-.anti-robo{margin:8px 0 4px;min-height:65px}
+.anti-robo{margin:0;min-height:0}
+/* o quadro só ocupa espaço quando a Cloudflare pede o clique (interaction-only) */
+.anti-robo.pedindo{margin:8px 0 4px;min-height:65px}
 
 /* membro da IDAC: puxar o cadastro */
 .membro{margin:0 0 14px;padding:12px 14px;border:1px solid rgba(180,38,107,.25);border-radius:12px;background:rgba(242,205,114,.12)}

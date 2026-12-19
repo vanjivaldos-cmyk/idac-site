@@ -48,20 +48,44 @@
     gestaoPronto ? "" : "Sem a ligação com o DABAR Gestão, a ficha funciona em modo de teste: nada é gravado.");
 
   /* ---------- anti-robô (Cloudflare Turnstile), se configurado ----------
-     Dois quadros: um na busca do cadastro de membro (etapa 1) e outro no envio. */
+     Modo "interaction-only": a verificação roda sem aparecer e só mostra o
+     quadro se a Cloudflare precisar de um clique (raro). Dois momentos, e só
+     eles: a busca do cadastro de membro (etapa 1) e o envio da ficha (o quadro
+     do envio só é criado ao chegar à última etapa). O Gestão confere o token
+     nos dois; cada token vale UMA vez (a conferência o consome), por isso a
+     busca e o envio têm cada um o seu. */
   const membroPronto = !RM.pendente(C.consultaMembroApi);
   let tokenRobo = "", tokenRoboMembro = "";
-  if ((gestaoPronto || membroPronto) && C.turnstileSiteKey) {
+  let turnstilePronto = false, quadroEnvioCriado = false;
+  const usaRobo = (gestaoPronto || membroPronto) && !!C.turnstileSiteKey;
+  function criaQuadro(sel, guarda) {
+    const caixa = document.querySelector(sel);
+    caixa.classList.remove("oculto");
+    window.turnstile.render(sel, {
+      sitekey: C.turnstileSiteKey, language: "pt-br", appearance: "interaction-only",
+      callback: t => guarda(t), "expired-callback": () => guarda(""), "error-callback": () => guarda(""),
+      // o espaço do quadro só existe quando a Cloudflare pede o clique
+      "before-interactive-callback": () => caixa.classList.add("pedindo"),
+      "after-interactive-callback": () => caixa.classList.remove("pedindo")
+    });
+  }
+  function criaQuadroEnvio() {
+    if (!usaRobo || !gestaoPronto || !turnstilePronto || quadroEnvioCriado) return;
+    quadroEnvioCriado = true;
+    criaQuadro("#anti-robo", t => { tokenRobo = t; });
+  }
+  /* espera o token invisível chegar (normalmente 1 a 2 segundos) */
+  function esperaToken(ler, ms) {
+    return new Promise(ok => {
+      const fim = Date.now() + ms;
+      (function olha() { if (ler() || Date.now() > fim) ok(ler()); else setTimeout(olha, 200); })();
+    });
+  }
+  if (usaRobo) {
     window.rmTurnstilePronto = () => {
-      const quadro = (sel, guarda) => {
-        document.querySelector(sel).classList.remove("oculto");
-        window.turnstile.render(sel, {
-          sitekey: C.turnstileSiteKey, language: "pt-br",
-          callback: t => guarda(t), "expired-callback": () => guarda("")
-        });
-      };
-      if (gestaoPronto) quadro("#anti-robo", t => { tokenRobo = t; });
-      if (membroPronto) quadro("#anti-robo-membro", t => { tokenRoboMembro = t; });
+      turnstilePronto = true;
+      if (membroPronto) criaQuadro("#anti-robo-membro", t => { tokenRoboMembro = t; });
+      if (atual === etapas.length - 1) criaQuadroEnvio();
     };
     const sc = document.createElement("script");
     sc.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?onload=rmTurnstilePronto&render=explicit";
@@ -145,11 +169,12 @@
       entraNoCadastro({ nome: "Membra de Teste da IDAC", telefone_mascarado: "(61) 9****-0000", email_mascarado: "m****@exemplo.com", cidade_uf: "Águas Claras/DF" }, true);
       return;
     }
-    if (C.turnstileSiteKey && !tokenRoboMembro) {
+    const btn = $("btn-membro"); btn.disabled = true; btn.textContent = "Buscando...";
+    if (usaRobo && !(await esperaToken(() => tokenRoboMembro, 8000))) {
+      btn.disabled = false; btn.textContent = "Buscar meu cadastro da IDAC";
       $("membro-nao").textContent = "Confirme a verificação anti-robô logo abaixo do botão e toque em Buscar de novo.";
       $("membro-nao").classList.remove("oculto"); return;
     }
-    const btn = $("btn-membro"); btn.disabled = true; btn.textContent = "Buscando...";
     try {
       const resp = await fetch(C.consultaMembroApi, {
         method: "POST", headers: { "Content-Type": "application/json" },
@@ -260,7 +285,7 @@
     $("btn-voltar").classList.toggle("oculto", i === 0);
     $("btn-avancar").classList.toggle("oculto", i === etapas.length - 1);
     $("btn-enviar").classList.toggle("oculto", i !== etapas.length - 1);
-    if (i === etapas.length - 1) desenhaResumo();
+    if (i === etapas.length - 1) { desenhaResumo(); criaQuadroEnvio(); }
     form.scrollIntoView({ behavior: "smooth", block: "start" });
   }
   $("btn-avancar").addEventListener("click", () => { if (atual < etapas.length - 1 && validaEtapa(atual)) mostra(atual + 1); });
@@ -360,8 +385,9 @@
      A função do Supabase confere tudo de novo (idade, CPF, campos, valor,
      vagas, CPF repetido), gera o código da inscrição e grava. */
   async function grava(dados) {
-    if (C.turnstileSiteKey && !tokenRobo) {
-      const e = new Error("anti-robo"); e.code = "anti-robo"; throw e;
+    if (usaRobo && gestaoPronto) {
+      criaQuadroEnvio();
+      if (!(await esperaToken(() => tokenRobo, 8000))) { const e = new Error("anti-robo"); e.code = "anti-robo"; throw e; }
     }
     const resp = await fetch(C.inscricaoApi, {
       method: "POST",
