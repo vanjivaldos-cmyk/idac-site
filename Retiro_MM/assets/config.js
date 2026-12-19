@@ -15,7 +15,7 @@ window.CONFIG = {
   local:        "Chácara Shekinah, Distrito Federal",
   valor:        550,                          // R$ 550,00
   inclui:       "Programação, hospedagem e alimentação nos três dias",
-  vagas:        "PREENCHER",                  // número de vagas, ex.: "80"
+  vagas:        "120",                        // número de vagas (igual ao evento no Gestão, 19/12/2026)
   // Contato público da coordenação (sem nome de pessoa, por LGPD)
   contatoEmail: "retiromulheres.idac@gmail.com",   // e-mail do retiro (informado pelo Valdo em 17/12/2026)
   whatsappCoord:        "5561981722189",            // coordenação, temas em geral
@@ -39,8 +39,8 @@ window.CONFIG = {
   diaVencimento: 10,                          // parcelas seguintes vencem todo dia 10
 
   // ---------- Pix (chave CNPJ da IDAC, nunca de pessoa física) ----------
-  chavePix:     "PREENCHER",                  // CNPJ só números
-  chaveExibida: "PREENCHER",                  // como aparece na tela, ex.: 12.345.678/0001-90
+  chavePix:     "24108707000184",             // CNPJ da IDAC (Pix no Cora, decidido 17/12/2026)
+  chaveExibida: "24.108.707/0001-84",                 // como aparece na tela, ex.: 12.345.678/0001-90
   tipoChave:    "CNPJ",
   recebedor:    "PREENCHER",                  // nome que o banco mostra (até 25 letras)
   cidade:       "BRASILIA",
@@ -61,13 +61,12 @@ window.CONFIG = {
   // ---------- versão dos documentos aceitos (gravada com a inscrição) ----------
   versaoDocs:   "regras-2027-v1|politica-2027-v1|ficha-2027-v1",
 
-  // ---------- Firebase da IDAC (Firestore). Fica fora do Realtime Database do Calendário ----------
-  firebase: {
-    apiKey:            "PREENCHER",
-    authDomain:        "PREENCHER",
-    projectId:         "PREENCHER",
-    appId:             "PREENCHER"
-  },
-  colecao:       "retiro_mm_2027_inscricoes",
-  appCheckSiteKey: ""                         // chave do reCAPTCHA v3 do App Check (recomendado)
+  // ---------- DABAR Gestão (onde as fichas ficam gravadas) ----------
+  // Rotas públicas do Gestão. O ?evento= fica AQUI no endereço (a ficha.js não acrescenta):
+  // é ele que deixa o navegador passar no pré-voo (CORS). Tem de ser igual ao eventoSlug.
+  inscricaoApi:      "https://gestao.dabar.church/api/publico/inscricao-evento?evento=retiro-mm-2027",
+  consultaMembroApi: "https://gestao.dabar.church/api/publico/consulta-membro?evento=retiro-mm-2027", // confere CPF + nascimento do membro
+  statusApi:         "https://gestao.dabar.church/api/publico/status-evento?evento=retiro-mm-2027", // aberto/fechado e vagas restantes (a caixa "Inscrições abertas" do evento é o interruptor)
+  eventoSlug:        "retiro-mm-2027",         // identificador do evento no Gestão
+  turnstileSiteKey:  "0x4AAAAAAG3P9MefX9ZSrPt6" // Cloudflare Turnstile (anti-robô), chave pública; hostnames idac.bsb.br e www.idac.bsb.br
 };

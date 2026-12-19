@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="theme-color" content="#B4266B">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pagamento · Retiro de Mulheres IDAC 2027</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,300;1,9..144,400&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/estilo.css">
+</head>
+<body>
+<header class="topo">
+  <a href="../">← Retiro de Mulheres 2027</a>
+  <span class="logos"><img class="logo logo-mm" src="../brand/logo_ministerio_mulher_branco.svg" alt="Ministério da Mulher" width="692" height="325"><span class="sep" aria-hidden="true"></span><img class="logo logo-idac" src="../brand/logo_idac_3d.png" alt="Igreja de Deus Águas Claras (IDAC)" width="800" height="877"></span>
+</header>
+
+<main>
+  <div id="aviso-config" class="aviso-config oculto"></div>
+
+  <section class="cabecalho">
+    <div class="sobrelinha"><i></i><span>Pagamento da inscrição</span><i></i></div>
+    <h1>Retiro de Mulheres <em>2027</em></h1>
+    <p id="txt-boasvindas">Use o <strong>código da sua inscrição</strong> para pagar. Ele aparece logo depois que você envia a ficha.</p>
+  </section>
+
+  <!-- quem está pagando -->
+  <section class="cartao">
+    <div class="painel" style="display:flex;flex-direction:column;gap:20px">
+      <div class="passo">Sua inscrição</div>
+      <div class="grade">
+        <div class="campo"><label for="p-nome">Nome completo <b>*</b></label><input id="p-nome" autocomplete="name"><span class="msg">Informe o seu nome completo.</span></div>
+        <div class="campo"><label for="p-codigo">Código da inscrição <b>*</b></label><input id="p-codigo" autocapitalize="characters" spellcheck="false" placeholder="Ex.: RM27ABC234"><span class="msg">Confira o código: só letras e números.</span></div>
+        <div class="campo"><label for="p-forma">Forma de pagamento</label>
+          <select id="p-forma">
+            <option value="pix-vista">À vista no Pix (R$ 550,00)</option>
+            <option value="pix-mensal">Pix mensal parcelado</option>
+            <option value="cartao" id="opt-cartao">Cartão de crédito (R$ 573,00)</option>
+          </select>
+        </div>
+        <div class="campo" id="campo-parc"><label for="p-parcelas">Em quantas parcelas</label><select id="p-parcelas"></select></div>
+        <div class="campo" id="campo-qual"><label for="p-qual">Qual parcela vou pagar agora</label><select id="p-qual"></select></div>
+      </div>
+      <p class="ajuda" id="txt-perdeu">Perdeu o código? Fale com a coordenação do retiro.</p>
+    </div>
+  </section>
+
+  <!-- Pix -->
+  <section class="cartao" id="sec-pix">
+    <div class="painel" style="display:flex;flex-direction:column;gap:24px">
+      <div class="intro">
+        <div class="txt">
+          <div class="passo">Pagar com Pix</div>
+          <h2>Escaneie o QR Code ou use o <em>copia e cola</em></h2>
+          <p>Confira o nome do recebedor no aplicativo do banco antes de confirmar.</p>
+        </div>
+        <div class="valor"><div><small id="rot-valor">Valor</small><div class="num" id="num-valor">R$ 550,00</div><span class="obs" id="obs-valor"></span></div></div>
+      </div>
+
+      <div class="bloco-pix">
+        <div class="pix-linha">
+          <div class="qr-wrap"><div class="qr" id="qr" aria-label="QR Code do Pix"></div><span>QR Code Pix</span></div>
+          <div class="pix-info">
+            <div>
+              <div class="recebedor" id="txt-recebedor"></div>
+              <div class="chave">Chave Pix (<span id="txt-tipo"></span>): <strong id="txt-chave"></strong></div>
+            </div>
+            <div class="botoes">
+              <button type="button" class="btn btn-principal" id="btn-copiar">Copiar código Pix</button>
+              <button type="button" class="btn btn-secundario" id="btn-copiar-chave">Copiar só a chave</button>
+            </div>
+            <p class="nota" id="txt-copiado" role="status" style="margin:0"></p>
+          </div>
+        </div>
+        <div class="seguranca"><span class="ic">✓</span><span>O código Pix já leva o valor e o código da sua inscrição. <b>Nenhum dado de saúde passa por esta página.</b></span></div>
+      </div>
+
+      <div id="bloco-crono" class="oculto">
+        <h3 style="margin:0 0 10px">Suas parcelas</h3>
+        <table class="tabela-parc"><thead><tr><th>Parcela</th><th>Vencimento</th><th>Valor</th></tr></thead><tbody id="tb-crono"></tbody></table>
+        <p class="ajuda" style="margin-top:8px">Volte a esta página a cada vencimento, informe o seu código e escolha a parcela. A última parcela vence até 10/09/2027.</p>
+        <p class="nota" style="margin:6px 0 0">Parcela em atraso tem multa de 2% e juros de 1% ao mês.</p>
+        <p class="ajuda" data-info>A parcela paga depois do vencimento tem multa de 2% e juros de 1% ao mês, proporcionais aos dias de atraso. Com 15 dias de atraso, a coordenação avisa pelo WhatsApp ou e-mail da ficha e dá 5 dias para regularizar. Sem isso, a inscrição pode ser cancelada e a vaga liberada, com devolução do que foi pago menos as despesas já assumidas e comprovadas. Todas as parcelas devem estar quitadas até 10/09/2027; não há pagamento no dia do retiro. Regra completa no item 1 da Política de Cancelamento e Reembolso.</p>
+      </div>
+
+      <div class="rodape-form">
+        <div class="txt"><span>Depois de pagar</span><span>Envie o comprovante para a coordenação pelo WhatsApp <b id="txt-whats"></b>.</span></div>
+        <a class="btn btn-principal" id="btn-whats" target="_blank" rel="noopener">Enviar comprovante →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Cartão -->
+  <section class="cartao oculto" id="sec-cartao">
+    <div class="painel" style="display:flex;flex-direction:column;gap:20px">
+      <div class="passo">Pagar com cartão de crédito</div>
+      <h2><em id="txt-valor-cc">R$ 573,00</em> em até <span id="txt-max-cc">9</span>x</h2>
+      <p class="nota" style="font-size:15px">Peça o link de pagamento pelo WhatsApp. A coordenação cria o link do Cora em seu nome e envia por lá. A IDAC não cobra juros; encargos do seu banco ou da administradora do cartão, se houver, ficam por sua conta.</p>
+      <p class="ajuda" data-info>No cartão o valor total é R$ 573,00, e não R$ 550,00: os R$ 23,00 a mais cobrem a taxa de até 3,99% que a operadora desconta da IDAC em cada pagamento; no Pix não há taxa. A IDAC não acrescenta juros ao parcelamento. Se o banco ou a administradora do seu cartão cobrar juros, IOF ou outros encargos, eles são combinados entre você e o seu banco, não fazem parte do valor da inscrição e não ficam com a IDAC. O link vale 7 dias. Os dados do cartão são digitados na página do Cora, não neste site. Código da sua inscrição: <b id="txt-cod-cc"></b>.</p>
+      <a class="btn btn-principal" id="btn-cartao" target="_blank" rel="noopener" style="align-self:flex-start">Pedir o link pelo WhatsApp →</a>
+    </div>
+  </section>
+</main>
+
+<footer class="rodape">
+  <p><a href="../regras/">Regras de Participação e Convivência</a> · <a href="../canc/">Política de Cancelamento e Reembolso</a></p>
+  <p class="rodape-curto">Inscrição oficial só por este site.</p>
+  <div class="ajuda" data-info><p class="contato-coord"></p></div>
+  <p class="contato-curto"></p>
+</footer>
+
+<script src="../assets/config.js"></script>
+<script src="../assets/comum.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<script>
+{
+  const C = window.CONFIG, $ = id => document.getElementById(id);
+
+  /* aviso de configuração */
+  RM.mostrarAviso($("aviso-config"), RM.pendencias(C, ["chavePix", "chaveExibida", "recebedor", "whatsapp", "plataformaCartao"]),
+    RM.pendente(C.chavePix) ? "Sem a chave Pix, o QR Code não é gerado." : "");
+  document.querySelectorAll(".v-plat").forEach(el => { el.textContent = RM.pendente(C.plataformaCartao) ? "de pagamento" : C.plataformaCartao; });
+  RM.preencheContato(C);
+  {
+    const nc = RM.maxParcelasPix(C);
+    $("opt-cartao").textContent = "Cartão de crédito (" + RM.brl(C.valorCartao) + ")";
+    $("txt-valor-cc").textContent = RM.brl(C.valorCartao);
+    $("txt-max-cc").textContent = String(nc);
+  }
+
+  /* dados vindos da ficha, na mesma aba (sem nenhum dado de saúde) */
+  let sessao = null;
+  try { sessao = JSON.parse(sessionStorage.getItem("rm27-inscricao") || "null"); } catch (e) { sessao = null; }
+  const daUrl = (new URLSearchParams(location.search).get("c") || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
+  const recem = sessao && sessao.codigo && (!daUrl || daUrl === sessao.codigo);
+  if (recem) {
+    $("p-nome").value = sessao.nome || "";
+    $("p-codigo").value = sessao.codigo;
+    if ([...$("p-forma").options].some(o => o.value === sessao.forma)) $("p-forma").value = sessao.forma;
+    $("txt-boasvindas").innerHTML = "";
+    $("txt-boasvindas").append("Ficha recebida! O código da sua inscrição é ");
+    const b = document.createElement("strong"); b.textContent = sessao.codigo; $("txt-boasvindas").append(b, ". Anote ou tire um print: ele é usado no pagamento das parcelas.");
+  } else if (daUrl) {
+    $("p-codigo").value = daUrl;
+  }
+
+  /* parcelas */
+  for (let n = 2; n <= C.maxParcelas; n++) {
+    const o = document.createElement("option"); o.value = n;
+    o.textContent = n + "x de " + RM.brl(RM.cronograma(C, n)[n - 1].valor); $("p-parcelas").appendChild(o);
+  }
+  if (recem && sessao.parcelas > 1) $("p-parcelas").value = String(sessao.parcelas);
+  else $("p-parcelas").value = String(Math.max(2, RM.maxParcelasPix(C)));
+  function opcoesQual() {
+    const n = +$("p-parcelas").value, antes = +$("p-qual").value || 1;
+    $("p-qual").textContent = "";
+    RM.cronograma(C, n).forEach(p => { const o = document.createElement("option"); o.value = p.numero; o.textContent = p.numero + "ª parcela · " + RM.brl(p.valor); $("p-qual").appendChild(o); });
+    $("p-qual").value = String(Math.min(antes, n));
+  }
+
+  const nomePronto = () => $("p-nome").value.trim().split(/\s+/).filter(Boolean).length >= 2;
+  const codigo = () => $("p-codigo").value.trim().toUpperCase().replace(/[^A-Z0-9]/g, "");
+
+  let payload = "";
+  function atualiza() {
+    const forma = $("p-forma").value, mensal = forma === "pix-mensal";
+    $("campo-parc").classList.toggle("oculto", !mensal);
+    $("campo-qual").classList.toggle("oculto", !mensal);
+    $("sec-pix").classList.toggle("oculto", forma === "cartao");
+    $("sec-cartao").classList.toggle("oculto", forma !== "cartao");
+
+    const cod = codigo(), codOk = RM.codigoValido(cod);
+    $("p-codigo").closest(".campo").classList.toggle("erro", cod.length > 0 && !codOk);
+    $("txt-cod-cc").textContent = codOk ? cod : "(informe acima)";
+    {
+      const nomeCc = $("p-nome").value.trim();
+      const msgCc = "Olá! Quero pagar a inscrição do Retiro de Mulheres 2027 no cartão de crédito (" + RM.brl(C.valorCartao) + "). Nome: " + (nomeCc || "(informe)") + ". Código: " + (codOk ? cod : "(informe)") + ". Em quantas parcelas: ";
+      $("btn-cartao").href = RM.pendente(C.whatsapp) ? "#" : "https://wa.me/" + C.whatsapp + "?text=" + encodeURIComponent(msgCc);
+    }
+
+    const n = mensal ? +$("p-parcelas").value : 1;
+    const k = mensal ? +$("p-qual").value : 1;
+    const parc = RM.cronograma(C, n)[k - 1];
+    $("rot-valor").textContent = mensal ? "Parcela " + k + " de " + n : "Valor à vista";
+    $("num-valor").textContent = RM.brl(parc.valor);
+    $("obs-valor").textContent = mensal ? "Total R$ 550,00 em " + n + "x" : "";
+
+    /* cronograma com datas: só logo após a ficha, quando a data da inscrição é hoje */
+    const mostraCrono = mensal && recem && Date.now() - (sessao.em || 0) < 6 * 3600 * 1000;
+    $("bloco-crono").classList.toggle("oculto", !mostraCrono);
+    if (mostraCrono) {
+      $("tb-crono").textContent = "";
+      RM.cronograma(C, n, new Date(sessao.em)).forEach(p => {
+        const tr = document.createElement("tr"); if (p.numero === k) tr.className = "atual";
+        [p.numero + "ª", RM.dataBr(p.vencimento), RM.brl(p.valor)].forEach(t => { const td = document.createElement("td"); td.textContent = t; tr.appendChild(td); });
+        $("tb-crono").appendChild(tr);
+      });
+    }
+
+    /* Pix */
+    const chaveOk = !RM.pendente(C.chavePix) && !RM.pendente(C.recebedor);
+    $("txt-recebedor").textContent = RM.pendente(C.recebedor) ? "Recebedor a definir" : C.recebedor;
+    $("txt-tipo").textContent = C.tipoChave;
+    $("txt-chave").textContent = RM.pendente(C.chaveExibida) ? "a definir" : C.chaveExibida;
+    const txid = codOk ? cod + (mensal ? "P" + k : "") : "";
+    payload = chaveOk && codOk ? RM.payloadPix({ chave: C.chavePix, nome: C.recebedor, cidade: C.cidade, valor: parc.valor, descricao: "Retiro Mulheres " + (mensal ? "P" + k : ""), txid }) : "";
+    const qr = $("qr"); qr.textContent = "";
+    // sem o nome do recebedor, nada de QR nem copia e cola (o banco mostraria outro nome)
+    if (!chaveOk) qr.textContent = "Pix em configuração. Para pagar agora, fale pelo WhatsApp de inscrições.";
+    else if (!codOk) qr.textContent = "Informe o código da inscrição para gerar o QR Code.";
+    else if (window.QRCode) new QRCode(qr, { text: payload, width: 176, height: 176, correctLevel: QRCode.CorrectLevel.M });
+    else qr.textContent = "Não foi possível desenhar o QR Code. Use o botão Copiar código Pix.";
+    $("btn-copiar").disabled = !payload;
+    $("btn-copiar-chave").disabled = RM.pendente(C.chavePix);
+
+    /* WhatsApp: só nome, código e parcela */
+    const whatsOk = !RM.pendente(C.whatsapp);
+    $("txt-whats").textContent = whatsOk ? C.whatsappExibido : "(número a definir)";
+    const msg = "Olá! Segue o comprovante do " + C.nomeEvento + ".\nNome: " + $("p-nome").value.trim() +
+      "\nCódigo da inscrição: " + cod + "\n" + (mensal ? "Parcela " + k + " de " + n + ": " : "Pagamento à vista: ") + RM.brl(parc.valor);
+    const pronto = whatsOk && codOk && nomePronto();
+    $("btn-whats").classList.toggle("oculto", !whatsOk);
+    $("btn-whats").href = pronto ? "https://wa.me/" + C.whatsapp + "?text=" + encodeURIComponent(msg) : "#";
+    $("btn-whats").setAttribute("aria-disabled", String(!pronto));
+  }
+
+  $("btn-whats").addEventListener("click", e => {
+    if ($("btn-whats").getAttribute("aria-disabled") === "true") {
+      e.preventDefault();
+      $("p-nome").closest(".campo").classList.toggle("erro", !nomePronto());
+      $("p-codigo").closest(".campo").classList.toggle("erro", !RM.codigoValido(codigo()));
+      $("p-nome").scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+  });
+  async function copia(texto, aviso) {
+    try { await navigator.clipboard.writeText(texto); $("txt-copiado").textContent = aviso; }
+    catch (e) { window.prompt("Copie o texto abaixo:", texto); }
+  }
+  $("btn-copiar").addEventListener("click", () => payload && copia(payload, "Código Pix copiado. Cole no aplicativo do banco, em Pix Copia e Cola."));
+  $("btn-copiar-chave").addEventListener("click", () => copia(C.chavePix, "Chave copiada. Digite o valor exato no aplicativo do banco."));
+
+  ["p-nome", "p-codigo"].forEach(id => $(id).addEventListener("input", () => { $(id).closest(".campo").classList.remove("erro"); atualiza(); }));
+  $("p-forma").addEventListener("change", atualiza);
+  $("p-parcelas").addEventListener("change", () => { opcoesQual(); atualiza(); });
+  $("p-qual").addEventListener("change", atualiza);
+  opcoesQual(); atualiza();
+}
+</script>
+</body>
+</html>

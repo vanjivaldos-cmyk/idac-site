@@ -122,6 +122,8 @@ form{display:flex;flex-direction:column;gap:24px}
 .alerta.erro{background:#fdecea;border-color:#e6a39d;color:#5c1510}
 .alerta.nota{background:var(--suave);border-color:var(--linha)}
 .alerta.ok{background:#e8f3ec;border-color:#9cc8ab}
+.alerta.rosa{margin:4px 0 0;background:var(--rosa-claro);border-color:var(--rosa);border-left:5px solid var(--rosa);color:var(--texto)}
+.alerta.rosa b{color:var(--destaque)}
 .termo{background:var(--suave);border-radius:var(--raio-p);padding:16px 18px;font-size:15px;line-height:1.65}
 .termo p{margin:0 0 10px}.termo p:last-child{margin:0}
 .opcao.destaque-consent{border:2px solid var(--magenta);background:#fff}
@@ -331,3 +333,11 @@ body.home{background:var(--fundo)}
 .clausula-destaque h3{margin:0 0 8px;font-size:17px;color:var(--destaque)}
 .clausula-destaque p{margin:0 0 8px;font-weight:600;color:#1b1b1b}
 .clausula-destaque p:last-child{margin-bottom:0}
+.anti-robo{margin:8px 0 4px;min-height:65px}
+
+/* membro da IDAC: puxar o cadastro */
+.membro{margin:0 0 14px;padding:12px 14px;border:1px solid rgba(180,38,107,.25);border-radius:12px;background:rgba(242,205,114,.12)}
+.membro-tit{margin:0 0 4px}
+.membro-busca{display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+.do-cadastro input,.do-cadastro select{background:rgba(242,205,114,.10);border-style:dashed}
+.do-cadastro input::placeholder{color:#6E0C41;opacity:.8}

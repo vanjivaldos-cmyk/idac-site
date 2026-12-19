@@ -30,7 +30,8 @@
       <p class="sobretitulo"><span aria-hidden="true"></span>Ficha de inscrição</p>
       <h1><span class="h1-linha1">Retiro de</span>Mulheres <em>2027</em></h1>
       <div class="hero-botoes">
-        <span class="btn btn-branco" aria-disabled="true">Inscrições abrem em breve</span>
+        <a class="btn btn-branco" href="insc/">Fazer minha inscrição
+          <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
         <a class="btn btn-contorno" href="#antes">Regras e cancelamento</a>
       </div>
     </div>
@@ -84,7 +85,8 @@
         <div class="link-doc"><a href="canc/">Política de Cancelamento e Reembolso</a><p class="ajuda" data-info>Prazos, multas, arrependimento e como pedir o cancelamento.</p></div>
       </div>
       <div class="botoes">
-        <span class="btn btn-principal" aria-disabled="true">Inscrições abrem em breve</span>
+        <a class="btn btn-principal" href="insc/">Fazer minha inscrição →</a>
+        <a class="btn btn-secundario" href="pgto/">Já me inscrevi: pagar parcela</a>
       </div>
     </div>
   </section>
@@ -127,8 +129,34 @@
     }
   }
   RM.mostrarAviso(document.getElementById("aviso-config"),
-    RM.pendencias(C, ["vagas","canalOficial","canalLgpd","chavePix","recebedor","whatsapp","plataformaCartao","firebase.projectId"]),
+    RM.pendencias(C, ["vagas","canalOficial","canalLgpd","chavePix","recebedor","whatsapp","plataformaCartao","inscricaoApi"]),
     "Não divulgue o endereço antes de resolver.");
+
+  /* Inscrições abertas ou não: pergunta ao Gestão (caixa "Inscrições abertas" do evento).
+     Sem resposta, fica como está: o Gestão confere de novo no envio. */
+  RM.statusInscricoes(C).then(st => {
+    if (!st) return;
+    const vagas = document.getElementById("txt-vagas");
+    if (st.situacao === "aberto") {
+      if (typeof st.vagas_restantes === "number") vagas.textContent = "Restam " + st.vagas_restantes + (st.vagas_restantes === 1 ? " vaga" : " vagas");
+      return;
+    }
+    const [curto, longo] = RM.TEXTO_SITUACAO[st.situacao];
+    vagas.textContent = curto;
+    // os dois botões que levam à ficha (topo e "Antes de se inscrever") viram o aviso, no mesmo estilo
+    document.querySelectorAll('a.btn[href="insc/"]').forEach((btn, i) => {
+      const fechado = document.createElement("span");
+      fechado.className = btn.className; fechado.setAttribute("aria-disabled", "true");
+      fechado.style.cursor = "default"; fechado.style.opacity = ".8";
+      fechado.textContent = curto;
+      btn.replaceWith(fechado);
+      if (fechado.closest(".botoes") && !document.getElementById("aviso-inscricoes")) {
+        const aviso = document.createElement("p");
+        aviso.className = "alerta nota"; aviso.id = "aviso-inscricoes"; aviso.textContent = longo;
+        fechado.parentElement.before(aviso);
+      }
+    });
+  });
 }
 </script>
 </body>

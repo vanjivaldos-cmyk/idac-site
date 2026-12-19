@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="theme-color" content="#B4266B">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ficha de inscrição · Retiro de Mulheres IDAC 2027</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,300;1,9..144,400&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/estilo.css">
+</head>
+<body>
+<header class="topo">
+  <a href="../">← Retiro de Mulheres 2027</a>
+  <span class="logos"><img class="logo logo-mm" src="../brand/logo_ministerio_mulher_branco.svg" alt="Ministério da Mulher" width="692" height="325"><span class="sep" aria-hidden="true"></span><img class="logo logo-idac" src="../brand/logo_idac_3d.png" alt="Igreja de Deus Águas Claras (IDAC)" width="800" height="877"></span>
+</header>
+
+<main>
+  <div id="aviso-config" class="aviso-config oculto"></div>
+
+  <section class="cabecalho">
+    <div class="sobrelinha"><i></i><span>Ficha de inscrição</span><i></i></div>
+    <h1>Retiro de Mulheres <em>2027</em></h1>
+    <p><strong>24 a 26 de setembro</strong> · Chácara Shekinah, Distrito Federal · <strong>R$ 550,00</strong> (vagas limitadas!)</p>
+  </section>
+
+  <section class="cartao estreito">
+    <div class="painel">
+      <div id="inscricoes-fechadas" class="alerta nota oculto" role="status"><b id="fechadas-tit"></b><br><span id="fechadas-txt"></span><br><a href="../">← Voltar à página do retiro</a></div>
+      <form id="ficha" novalidate autocomplete="on">
+        <div class="progresso" aria-live="polite">
+          <div class="rot"><span id="rot-etapa">Etapa 1 de 7</span><span id="rot-nome">Dados da participante</span></div>
+          <div class="barra"><i id="barra" style="width:14%"></i></div>
+        </div>
+
+        <!-- ===================== 1. DADOS DA PARTICIPANTE ===================== -->
+        <div class="etapa" data-etapa="1" data-titulo="Dados da participante">
+          <h2>1. Dados da <em>participante</em></h2>
+          <div class="membro" id="caixa-membro">
+            <p class="membro-tit"><b>Já é membro da IDAC?</b> Puxe os dados do seu cadastro.</p>
+            <p class="ajuda" data-info>Digite o seu CPF e a sua data de nascimento logo abaixo e toque em Buscar. Se os dois baterem com o cadastro da igreja, telefone, e-mail, RG e endereço vêm de lá, sem precisar digitar. Por segurança, a tela mostra esses dados só em parte. Mudou alguma coisa? Preencha só o que mudou: a secretaria confere e atualiza o seu cadastro.</p>
+          </div>
+          <div class="grade">
+            <div class="campo" data-v="cpf">
+              <label for="cpf">CPF <b>*</b></label>
+              <input id="cpf" name="cpf" type="text" inputmode="numeric" placeholder="000.000.000-00">
+              <span class="msg">CPF inválido. Confira os números.</span>
+            </div>
+            <div class="campo" data-v="nasc">
+              <label for="nasc">Data de nascimento <b>*</b></label>
+              <input id="nasc" name="nasc" type="date" autocomplete="bday" min="1900-01-01">
+              <span class="msg">Informe uma data de nascimento válida.</span>
+            </div>
+            <div class="campo">
+              <label for="idade">Idade <small>(calculada)</small></label>
+              <input id="idade" type="text" readonly tabindex="-1">
+            </div>
+            <div class="campo largo membro-busca">
+              <button type="button" id="btn-membro" class="btn btn-secundario">Buscar meu cadastro da IDAC</button>
+              <div id="anti-robo-membro" class="anti-robo oculto"></div>
+              <p id="membro-ok" class="alerta ok oculto" role="status"></p>
+              <p id="membro-nao" class="alerta nota oculto" role="status"></p>
+            </div>
+            <div class="campo largo" data-v="nome">
+              <label for="nome">Nome completo <b>*</b></label>
+              <input id="nome" name="nome" type="text" autocomplete="name" maxlength="120">
+              <span class="msg">Informe o nome completo.</span>
+            </div>
+            <div class="campo" data-v="texto">
+              <label for="rg">RG <b>*</b></label>
+              <input id="rg" name="rg" type="text" maxlength="30">
+              <span class="msg">Informe o RG.</span>
+            </div>
+            <div class="campo" data-v="tel">
+              <label for="tel">Telefone/WhatsApp <b>*</b></label>
+              <input id="tel" name="tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="(61) 99999-9999">
+              <span class="msg">Informe o telefone com DDD.</span>
+            </div>
+            <div class="campo" data-v="email">
+              <label for="email">E-mail <b>*</b></label>
+              <input id="email" name="email" type="email" autocomplete="email" maxlength="120">
+              <span class="msg">Informe um e-mail válido.</span>
+            </div>
+            <div class="campo largo" data-v="texto">
+              <label for="endereco">Endereço completo <b>*</b></label>
+              <input id="endereco" name="endereco" type="text" autocomplete="street-address" maxlength="200">
+              <span class="msg">Informe o endereço.</span>
+            </div>
+            <div class="campo" data-v="texto">
+              <label for="cidade">Cidade/UF <b>*</b></label>
+              <input id="cidade" name="cidade" type="text" placeholder="Brasília/DF" maxlength="80">
+              <span class="msg">Informe a cidade e a UF.</span>
+            </div>
+            <div class="campo" data-v="cep">
+              <label for="cep">CEP <b>*</b></label>
+              <input id="cep" name="cep" type="text" inputmode="numeric" autocomplete="postal-code" placeholder="00000-000">
+              <span class="msg">Informe o CEP com 8 números.</span>
+            </div>
+          </div>
+          <div id="alerta-idade" class="alerta erro oculto" role="alert">
+            O retiro é exclusivo para mulheres acima de 18 anos (Regras de Participação, item 3). A participação de adolescentes é avaliada individualmente pela coordenação, em caráter excepcional, mediante consulta e aprovação prévias à inscrição. Por isso a inscrição pelo site não pode continuar: procure a coordenação do retiro.
+          </div>
+        </div>
+
+        <!-- ===================== 2. COMO CONHECEU ===================== -->
+        <div class="etapa oculto" data-etapa="2" data-titulo="Como conheceu a igreja">
+          <h2>2. Como você conheceu a <em>nossa igreja?</em></h2>
+          <div class="campo" data-v="check">
+            <span class="rotulo">Assinale uma ou mais opções <b>*</b></span>
+            <p class="ajuda" data-info>Você poderá assinalar mais de uma opção.</p>
+            <div class="opcoes grade-op">
+              <label class="opcao"><input type="checkbox" name="conheceu" value="membro-idac"><span>Sou membro da Igreja de Deus Águas Claras (IDAC).</span></label>
+              <label class="opcao"><input type="checkbox" name="conheceu" value="outra-denominacao"><span>Frequento uma igreja de outra denominação.</span></label>
+              <label class="opcao"><input type="checkbox" name="conheceu" value="conhece-membro"><span>Conheço um membro da Igreja de Deus Águas Claras.</span></label>
+              <label class="opcao"><input type="checkbox" name="conheceu" value="sem-igreja"><span>Ainda não participo de nenhuma igreja.</span></label>
+              <label class="opcao"><input type="checkbox" name="conheceu" value="membro-idb"><span>Sou membro de outra Igreja de Deus no Brasil (IDB).</span></label>
+              <label class="opcao"><input type="checkbox" name="conheceu" value="outros"><span>Outros.</span></label>
+            </div>
+            <span class="msg">Assinale pelo menos uma opção.</span>
+          </div>
+          <div class="campo condicional oculto" data-se="conheceu:outros" data-v="texto">
+            <label for="conheceu-outros">Especifique <b>*</b></label>
+            <input id="conheceu-outros" type="text" maxlength="200">
+            <span class="msg">Especifique a opção "Outros".</span>
+          </div>
+          <div class="campo">
+            <label for="convidou">Caso tenha sido convidada por alguém, informe o nome da pessoa que a convidou <small>(opcional)</small></label>
+            <input id="convidou" type="text" maxlength="120">
+          </div>
+        </div>
+
+        <!-- ===================== 3. EMERGÊNCIA E RESPONSÁVEL ===================== -->
+        <div class="etapa oculto" data-etapa="3" data-titulo="Contatos de emergência">
+          <h2>3. Contatos de <em>emergência</em> e responsável legal</h2>
+          <p class="ajuda" data-info>Preenchimento obrigatório para todas as participantes. Caso seja menor de 18 anos, informar também os dados do responsável legal.</p>
+          <div class="grade">
+            <div class="bloco">
+              <h3>Contato de emergência 1</h3>
+              <div class="campo" data-v="nome"><label for="e1-nome">Nome completo <b>*</b></label><input id="e1-nome" type="text" maxlength="120"><span class="msg">Informe o nome completo.</span></div>
+              <div class="campo" data-v="texto"><label for="e1-vinc">Parentesco/Vínculo <b>*</b></label><input id="e1-vinc" type="text" maxlength="60"><span class="msg">Informe o parentesco ou vínculo.</span></div>
+              <div class="campo" data-v="tel"><label for="e1-tel">Telefone/WhatsApp <b>*</b></label><input id="e1-tel" type="tel" inputmode="tel" placeholder="(61) 99999-9999"><span class="msg">Informe o telefone com DDD.</span></div>
+            </div>
+            <div class="bloco" data-grupo-opcional>
+              <h3>Contato de emergência 2 <small>(opcional)</small></h3>
+              <div class="campo" data-v="nome"><label for="e2-nome">Nome completo</label><input id="e2-nome" type="text" maxlength="120"><span class="msg">Informe o nome completo.</span></div>
+              <div class="campo" data-v="texto"><label for="e2-vinc">Parentesco/Vínculo</label><input id="e2-vinc" type="text" maxlength="60"><span class="msg">Informe o parentesco ou vínculo.</span></div>
+              <div class="campo" data-v="tel"><label for="e2-tel">Telefone/WhatsApp</label><input id="e2-tel" type="tel" inputmode="tel" placeholder="(61) 99999-9999"><span class="msg">Informe o telefone com DDD.</span></div>
+            </div>
+          </div>
+          <div class="campo" data-v="radio">
+            <span class="rotulo">Dados do responsável legal (quando aplicável) <b>*</b></span>
+            <div class="opcoes">
+              <label class="opcao"><input type="radio" name="tem-resp" value="nao"><span>Não se aplica</span></label>
+              <label class="opcao"><input type="radio" name="tem-resp" value="sim"><span>Tenho responsável legal</span></label>
+            </div>
+            <span class="msg">Escolha uma opção.</span>
+          </div>
+          <div class="bloco condicional oculto" data-se="tem-resp:sim">
+            <h3>Responsável legal</h3>
+            <div class="campo" data-v="nome"><label for="r-nome">Nome completo <b>*</b></label><input id="r-nome" type="text" maxlength="120"><span class="msg">Informe o nome completo.</span></div>
+            <div class="grade3">
+              <div class="campo" data-v="cpf"><label for="r-cpf">CPF <b>*</b></label><input id="r-cpf" type="text" inputmode="numeric" placeholder="000.000.000-00"><span class="msg">CPF inválido.</span></div>
+              <div class="campo" data-v="texto"><label for="r-vinc">Parentesco/Vínculo <b>*</b></label><input id="r-vinc" type="text" maxlength="60"><span class="msg">Informe o vínculo.</span></div>
+              <div class="campo" data-v="tel"><label for="r-tel">Telefone/WhatsApp <b>*</b></label><input id="r-tel" type="tel" inputmode="tel" placeholder="(61) 99999-9999"><span class="msg">Informe o telefone com DDD.</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ===================== 4. SAÚDE ===================== -->
+        <div class="etapa oculto" data-etapa="4" data-titulo="Informações médicas">
+          <h2>4. Informações médicas e de <em>saúde</em></h2>
+          <p class="ajuda" data-info>Estas informações são dados de saúde (dados sensíveis na LGPD). Elas são usadas só para cuidar de você durante o retiro e ficam guardadas com acesso restrito à coordenação autorizada. Nunca são enviadas por WhatsApp. Os detalhes estão no item 8, onde você dá o consentimento.</p>
+          <div class="grade">
+            <div class="campo" data-v="radio">
+              <span class="rotulo">Tipo sanguíneo <b>*</b></span>
+              <div class="opcoes">
+                <label class="opcao"><input type="radio" name="sangue" value="A"><span>A</span></label>
+                <label class="opcao"><input type="radio" name="sangue" value="B"><span>B</span></label>
+                <label class="opcao"><input type="radio" name="sangue" value="AB"><span>AB</span></label>
+                <label class="opcao"><input type="radio" name="sangue" value="O"><span>O</span></label>
+                <label class="opcao"><input type="radio" name="sangue" value="nao-sei"><span>Não sei informar</span></label>
+              </div>
+              <span class="msg">Escolha uma opção.</span>
+            </div>
+            <div class="campo" data-v="radio">
+              <span class="rotulo">Fator Rh <b>*</b></span>
+              <div class="opcoes">
+                <label class="opcao"><input type="radio" name="rh" value="positivo"><span>Positivo (+)</span></label>
+                <label class="opcao"><input type="radio" name="rh" value="negativo"><span>Negativo (-)</span></label>
+                <label class="opcao"><input type="radio" name="rh" value="nao-sei"><span>Não sei informar</span></label>
+              </div>
+              <span class="msg">Escolha uma opção.</span>
+            </div>
+          </div>
+
+          <div class="campo" data-v="radio">
+            <span class="rotulo">Possui plano de saúde? <b>*</b></span>
+            <div class="opcoes"><label class="opcao"><input type="radio" name="plano" value="nao"><span>Não</span></label><label class="opcao"><input type="radio" name="plano" value="sim"><span>Sim</span></label></div>
+            <span class="msg">Escolha uma opção.</span>
+          </div>
+          <div class="condicional oculto" data-se="plano:sim">
+            <div class="grade">
+              <div class="campo" data-v="texto"><label for="plano-qual">Qual? <b>*</b></label><input id="plano-qual" type="text" maxlength="80"><span class="msg">Informe o plano.</span></div>
+              <div class="campo"><label for="plano-cart">Número da carteirinha <small>(opcional)</small></label><input id="plano-cart" type="text" maxlength="40"></div>
+            </div>
+          </div>
+
+          <div class="campo" data-v="radio">
+            <span class="rotulo">Possui alergia a algum medicamento? <b>*</b></span>
+            <div class="opcoes"><label class="opcao"><input type="radio" name="alergia-med" value="nao"><span>Não</span></label><label class="opcao"><input type="radio" name="alergia-med" value="sim"><span>Sim</span></label></div>
+            <span class="msg">Escolha uma opção.</span>
+          </div>
+          <div class="campo condicional oculto" data-se="alergia-med:sim" data-v="texto"><label for="alergia-med-qual">Qual(is)? <b>*</b></label><input id="alergia-med-qual" type="text" maxlength="300"><span class="msg">Informe o(s) medicamento(s).</span></div>
+
+          <div class="campo" data-v="radio">
+            <span class="rotulo">Possui alergia a picadas de insetos, poeira ou outros agentes? <b>*</b></span>
+            <div class="opcoes"><label class="opcao"><input type="radio" name="alergia-outros" value="nao"><span>Não</span></label><label class="opcao"><input type="radio" name="alergia-outros" value="sim"><span>Sim</span></label></div>
+            <span class="msg">Escolha uma opção.</span>
+          </div>
+          <div class="campo condicional oculto" data-se="alergia-outros:sim" data-v="texto"><label for="alergia-outros-qual">Especifique <b>*</b></label><input id="alergia-outros-qual" type="text" maxlength="300"><span class="msg">Especifique a alergia.</span></div>
+
+          <div class="campo" data-v="radio">
+            <span class="rotulo">Faz uso de medicação contínua? <b>*</b></span>
+            <div class="opcoes"><label class="opcao"><input type="radio" name="medicacao" value="nao"><span>Não</span></label><label class="opcao"><input type="radio" name="medicacao" value="sim"><span>Sim</span></label></div>
+            <span class="msg">Escolha uma opção.</span>
+          </div>
+          <div class="campo condicional oculto" data-se="medicacao:sim" data-v="texto"><label for="medicacao-qual">Informe o nome do medicamento, a dosagem e os horários <b>*</b></label><textarea id="medicacao-qual" rows="3" maxlength="500"></textarea><span class="msg">Informe a medicação.</span></div>
+
+          <div class="campo" data-v="radio">
+            <span class="rotulo">Possui alguma condição médica que exija atenção ou cuidados especiais? <b>*</b></span>
+            <p class="ajuda" data-info>Ex.: asma, diabetes, epilepsia, hipertensão, problemas cardíacos, sonambulismo, entre outros.</p>
+            <div class="opcoes"><label class="opcao"><input type="radio" name="condicao" value="nao"><span>Não</span></label><label class="opcao"><input type="radio" name="condicao" value="sim"><span>Sim</span></label></div>
+            <span class="msg">Escolha uma opção.</span>
+          </div>
+          <div class="campo condicional oculto" data-se="condicao:sim" data-v="texto"><label for="condicao-qual">Especifique a condição e os cuidados necessários <b>*</b></label><textarea id="condicao-qual" rows="3" maxlength="500"></textarea><span class="msg">Especifique a condição e os cuidados.</span></div>
+
+          <div class="campo" data-v="radio">
+            <span class="rotulo">Possui alguma restrição para atividades físicas ou aquáticas? <b>*</b></span>
+            <div class="opcoes"><label class="opcao"><input type="radio" name="restricao-ativ" value="nao"><span>Não</span></label><label class="opcao"><input type="radio" name="restricao-ativ" value="sim"><span>Sim</span></label></div>
+            <span class="msg">Escolha uma opção.</span>
+          </div>
+          <div class="campo condicional oculto" data-se="restricao-ativ:sim" data-v="texto"><label for="restricao-ativ-qual">Especifique <b>*</b></label><input id="restricao-ativ-qual" type="text" maxlength="300"><span class="msg">Especifique a restrição.</span></div>
+        </div>
+
+        <!-- ===================== 5. ALIMENTAÇÃO ===================== -->
+        <div class="etapa oculto" data-etapa="5" data-titulo="Alimentação">
+          <h2>5. Alimentação e <em>alergias alimentares</em></h2>
+          <div class="campo" data-v="radio">
+            <span class="rotulo">Possui alguma alergia, intolerância ou restrição alimentar? <b>*</b></span>
+            <div class="opcoes"><label class="opcao"><input type="radio" name="alim" value="nao"><span>Não</span></label><label class="opcao"><input type="radio" name="alim" value="sim"><span>Sim</span></label></div>
+            <span class="msg">Escolha uma opção.</span>
+          </div>
+          <div class="condicional oculto" data-se="alim:sim">
+            <div class="campo" data-v="check">
+              <span class="rotulo">Assinale ou descreva abaixo <b>*</b></span>
+              <div class="opcoes grade-op">
+                <label class="opcao"><input type="checkbox" name="alim-itens" value="gluten"><span>Glúten / Doença celíaca</span></label>
+                <label class="opcao"><input type="checkbox" name="alim-itens" value="ovos"><span>Ovos</span></label>
+                <label class="opcao"><input type="checkbox" name="alim-itens" value="lactose"><span>Intolerância à lactose</span></label>
+                <label class="opcao"><input type="checkbox" name="alim-itens" value="frutos-do-mar"><span>Frutos do mar / Peixes</span></label>
+                <label class="opcao"><input type="checkbox" name="alim-itens" value="proteina-leite"><span>Alergia à proteína do leite</span></label>
+                <label class="opcao"><input type="checkbox" name="alim-itens" value="corantes"><span>Corantes / Conservantes</span></label>
+                <label class="opcao"><input type="checkbox" name="alim-itens" value="oleaginosas"><span>Amendoim / Castanhas / Oleaginosas</span></label>
+                <label class="opcao"><input type="checkbox" name="alim-itens" value="outros"><span>Outros</span></label>
+              </div>
+              <span class="msg">Assinale pelo menos uma opção.</span>
+            </div>
+            <div class="campo condicional oculto" data-se="alim-itens:outros" data-v="texto"><label for="alim-outros">Outros: quais? <b>*</b></label><input id="alim-outros" type="text" maxlength="300"><span class="msg">Informe quais.</span></div>
+            <div class="campo" data-v="radio">
+              <span class="rotulo">Qual o grau de reação da alergia alimentar, se houver? <b>*</b></span>
+              <div class="opcoes grade-op">
+                <label class="opcao"><input type="radio" name="grau" value="leve"><span>Leve (desconforto ou irritação)</span></label>
+                <label class="opcao"><input type="radio" name="grau" value="grave"><span>Grave (risco de anafilaxia)</span></label>
+                <label class="opcao"><input type="radio" name="grau" value="moderada"><span>Moderada</span></label>
+                <label class="opcao"><input type="radio" name="grau" value="nao-sei"><span>Não sei informar</span></label>
+              </div>
+              <span class="msg">Escolha uma opção.</span>
+            </div>
+            <div class="campo condicional oculto" data-se="grau:grave" data-v="radio">
+              <span class="rotulo">Em caso de alergia grave, possui ou porta caneta de adrenalina (EpiPen ou equivalente)? <b>*</b></span>
+              <div class="opcoes"><label class="opcao"><input type="radio" name="epipen" value="nao"><span>Não</span></label><label class="opcao"><input type="radio" name="epipen" value="sim"><span>Sim</span></label></div>
+              <span class="msg">Escolha uma opção.</span>
+            </div>
+            <div class="campo"><label for="alim-cuidados">Informe os cuidados necessários em caso de reação alérgica <small>(opcional)</small></label><textarea id="alim-cuidados" rows="3" maxlength="500"></textarea></div>
+            <p class="alerta rosa"><b>Obs.:</b> Em caso de alimentação especial, a participante deverá consultar previamente a coordenação do evento para verificar a possibilidade de alimentação adequada às restrições ou, se não for possível o preparo seguro, a necessidade de levar sua própria alimentação.</p>
+          </div>
+        </div>
+
+        <!-- ===================== 6. PAGAMENTO ===================== -->
+        <div class="etapa oculto" data-etapa="6" data-titulo="Forma de pagamento">
+          <h2>Forma de <em>pagamento</em></h2>
+          <p class="ajuda" data-info>Valor da inscrição: R$ 550,00 no Pix. No cartão de crédito o valor total é R$ 573,00: os R$ 23,00 a mais cobrem a taxa de até 3,99% que a operadora desconta da IDAC em cada pagamento. A IDAC não acrescenta juros ao parcelamento. Se o banco ou a administradora do seu cartão cobrar juros, IOF ou outros encargos, eles são combinados entre você e o seu banco, não fazem parte do valor da inscrição e não ficam com a IDAC. No cartão, a coordenação cria um link de pagamento do banco Cora em seu nome e envia pelo WhatsApp (61) 99668-1734. O link vale 7 dias. O pagamento é feito depois de enviar a ficha.</p>
+          <div class="campo" data-v="radio">
+            <span class="rotulo">Como você prefere pagar? <b>*</b></span>
+            <div class="opcoes coluna">
+              <label class="opcao"><input type="radio" name="forma" value="pix-vista"><span><b>À vista no Pix</b> · R$ 550,00</span></label>
+              <label class="opcao"><input type="radio" name="forma" value="pix-mensal"><span><b>Pix mensal (parcelado)</b> · 1ª parcela agora e as demais todo dia 10, com a última até 10/09/2027</span></label>
+              <label class="opcao" id="op-cartao"><input type="radio" name="forma" value="cartao"><span><b>Cartão de crédito · <span class="v-valor-cartao">R$ 573,00</span> em até <span class="v-max-cartao">9</span>x</b> · sem juros da IDAC. Juros ou encargos do seu banco ou da administradora do cartão, se houver, ficam por sua conta. O link chega pelo WhatsApp.</span></label>
+            </div>
+            <span class="msg">Escolha a forma de pagamento.</span>
+          </div>
+          <div class="condicional oculto" data-se="forma:pix-mensal">
+            <div class="campo" data-v="texto">
+              <label for="parcelas">Número de parcelas <b>*</b></label>
+              <select id="parcelas"></select>
+              <span class="msg">Escolha o número de parcelas.</span>
+            </div>
+            <table class="tabela-parc" id="tab-parc"><thead><tr><th>Parcela</th><th>Vencimento</th><th>Valor</th></tr></thead><tbody></tbody></table>
+            <p class="nota">Parcela em atraso tem multa de 2% e juros de 1% ao mês.</p>
+            <p class="ajuda" data-info>A parcela paga depois do vencimento tem multa de 2% e juros de 1% ao mês, proporcionais aos dias de atraso. Com 15 dias de atraso, a coordenação avisa pelo WhatsApp ou e-mail da ficha e dá 5 dias para regularizar. Sem isso, a inscrição pode ser cancelada e a vaga liberada, com devolução do que foi pago menos as despesas já assumidas e comprovadas. Todas as parcelas devem estar quitadas até 10/09/2027; não há pagamento no dia do retiro. Regra completa no item 1 da Política de Cancelamento e Reembolso.</p>
+          </div>
+          <div class="campo"><label for="pag-obs">Observação sobre o pagamento <small>(opcional)</small></label><input id="pag-obs" type="text" maxlength="300"></div>
+        </div>
+
+        <!-- ===================== 7. TERMOS ===================== -->
+        <div class="etapa oculto" data-etapa="7" data-titulo="Termos e envio">
+          <h2>Termos e <em>envio</em></h2>
+
+          <h3>6. Termo de ciência e autorização para atendimento emergencial</h3>
+          <div class="termo"><p>Declaro que as informações fornecidas são verdadeiras e autorizo a equipe organizadora a adotar as providências necessárias em situações de emergência, incluindo primeiros socorros, contato com os responsáveis indicados e encaminhamento para atendimento médico, quando necessário.</p></div>
+          <div class="campo" data-v="aceite"><label class="opcao"><input type="checkbox" id="t-emerg"><span>Li e estou de acordo. <b>*</b></span></label><span class="msg">Este aceite é obrigatório.</span></div>
+
+          <h3>7. Termo de autorização de uso de imagem</h3>
+          <div class="termo"><p>Autorizo, de forma gratuita e facultativa, o uso da minha imagem e voz, registradas durante o evento, para divulgação institucional da Igreja de Deus Águas Claras, inclusive em suas redes sociais, sem finalidade comercial.</p><p>A não autorização não impedirá a participação no evento.</p></div>
+          <div class="campo" data-v="radio">
+            <span class="rotulo">Escolha uma opção <b>*</b></span>
+            <div class="opcoes"><label class="opcao"><input type="radio" name="imagem" value="autorizo"><span>Autorizo.</span></label><label class="opcao"><input type="radio" name="imagem" value="nao-autorizo"><span>Não autorizo.</span></label></div>
+            <span class="msg">Escolha se autoriza ou não o uso de imagem.</span>
+          </div>
+
+          <h3>8. Proteção dos seus dados pessoais (LGPD)</h3>
+          <div class="termo">
+            <p><b>Quem cuida dos seus dados.</b> A Igreja de Deus Águas Claras (IDAC), CNPJ <span class="v-cnpj"></span>, é a responsável (controladora) pelos dados desta ficha, nos termos da Lei nº 13.709/2018, a Lei Geral de Proteção de Dados Pessoais (LGPD). Seguimos o que essa lei determina para coletar, usar, guardar e apagar os seus dados.</p>
+            <p><b>Para que usamos cada dado.</b></p>
+            <ul style="margin:0 0 10px;padding-left:20px">
+              <li>Dados pessoais e de contato (nome, data de nascimento, CPF, RG, telefone, e-mail e endereço): identificar você, controlar a inscrição, conferir a idade mínima e falar com você sobre o retiro.</li>
+              <li>Dados de pagamento (forma de pagamento, parcelas e comprovantes): controlar os pagamentos e prestar contas da igreja.</li>
+              <li>Contatos de emergência e responsável legal: avisar essas pessoas se for necessário durante o retiro.</li>
+              <li>Dados de saúde e de alimentação (itens 4 e 5): cuidar da sua segurança e da sua alimentação durante o evento e orientar o atendimento em caso de emergência.</li>
+              <li>Como conheceu a igreja: acompanhamento pastoral e planejamento dos próximos eventos.</li>
+              <li>Imagem e voz: só se você autorizar no item 7.</li>
+            </ul>
+            <p><b>Dados de saúde são dados sensíveis.</b> Pela LGPD (art. 11), eles só podem ser tratados com o seu consentimento específico e destacado. Por isso há uma caixa só para isso, logo abaixo.</p>
+            <p><b>Quem tem acesso.</b> Somente as pessoas da coordenação do retiro autorizadas pela IDAC. A restrição alimentar que você informar no item 5 é compartilhada com a equipe da cozinha do retiro, só para o preparo das refeições.</p>
+            <p><b>Como guardamos.</b> A ficha enviada por este site fica gravada no sistema de gestão da igreja (DABAR Gestão), num banco de dados na nuvem, com leitura liberada só por login das pessoas autorizadas. Os dados de saúde não são enviados por WhatsApp. A ficha impressa, quando houver, é transcrita para esse mesmo sistema e guardada com acesso restrito.</p>
+            <p><b>Com quem compartilhamos.</b> A IDAC não vende nem repassa os seus dados a terceiros. A exceção é uma emergência: as informações de saúde e os contatos de emergência podem ser passados ao serviço de saúde ou de socorro que atender você. Se você pagar com cartão, a plataforma de pagamento recebe os dados que você digitar nela.</p>
+            <p><b>Por quanto tempo.</b> Os dados de saúde e de alimentação são apagados em até <span class="v-prazo-saude"></span>. Os demais dados de inscrição e de pagamento ficam guardados pelo prazo necessário à prestação de contas e às obrigações legais da igreja e depois são apagados.</p>
+            <p><b>Seus direitos.</b> Você pode, a qualquer momento, confirmar se tratamos seus dados, ter acesso a eles, corrigir, pedir a exclusão, saber com quem foram compartilhados e revogar o seu consentimento. Para isso, use o canal <span class="v-canal-lgpd"></span>.</p>
+            <p><b>Se você não consentir.</b> O consentimento dos dados de saúde é necessário para a inscrição por este site. Se preferir não informar esses dados, ou se revogar o consentimento depois, fale com a coordenação: sem essas informações, a equipe não tem como prever cuidados de saúde e de alimentação para você durante o retiro.</p>
+          </div>
+          <div class="campo" data-v="aceite"><label class="opcao"><input type="checkbox" id="t-lgpd"><span>Li e entendi como a IDAC trata os meus dados pessoais. <b>*</b></span></label><span class="msg">Este aceite é obrigatório.</span></div>
+          <div class="campo" data-v="aceite"><label class="opcao destaque-consent"><input type="checkbox" id="t-saude"><span><b>CONSINTO</b> com o tratamento dos meus dados de saúde e de alimentação informados nos itens 4 e 5, exclusivamente para a minha segurança, a minha alimentação e o atendimento em caso de emergência durante o retiro. Autorizo que a minha restrição alimentar seja compartilhada com a equipe da cozinha do retiro, só para o preparo das refeições. <b>*</b></span></label><span class="msg">Sem este consentimento a ficha não pode ser enviada pelo site.</span></div>
+
+          <h3>Regras e Política de Cancelamento</h3>
+          <div class="campo" data-v="aceite"><label class="opcao"><input type="checkbox" id="t-regras"><span>Li e aceito as <a href="../regras/" target="_blank" rel="noopener">Regras de Participação e Convivência</a>. <b>*</b></span></label><span class="msg">Este aceite é obrigatório.</span></div>
+          <div class="campo" data-v="aceite"><label class="opcao"><input type="checkbox" id="t-politica"><span>Li e aceito a <a href="../canc/" target="_blank" rel="noopener">Política de Cancelamento e Reembolso</a>. <b>*</b></span></label><span class="msg">Este aceite é obrigatório.</span></div>
+
+          <div class="alerta nota">
+            <b>Assinatura eletrônica.</b> Ao enviar, os aceites acima ficam registrados com a data e a hora do envio, Brasília-DF, e valem como a assinatura da participante na ficha.
+          </div>
+
+          <details class="bloco">
+            <summary>Conferir o que vou enviar</summary>
+            <dl class="resumo-lista" id="resumo"></dl>
+          </details>
+        </div>
+
+        <div id="anti-robo" class="anti-robo oculto"></div>
+        <div id="erro-envio" class="alerta erro oculto" role="alert"></div>
+        <div id="ok-envio" class="alerta ok oculto" role="status"></div>
+
+        <div class="navegacao" id="navegacao">
+          <button type="button" class="btn btn-secundario" id="btn-voltar">← Voltar</button>
+          <button type="button" class="btn btn-principal" id="btn-avancar">Continuar →</button>
+          <button type="submit" class="btn btn-principal oculto" id="btn-enviar">Enviar minha ficha →</button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <section class="rodape-ficha">
+    <p class="rodape-curto">Inscrição oficial só por este site.</p>
+    <div class="ajuda" data-info><p>O meio oficial para as inscrições é pelo site <b id="txt-site"></b>. Em caso de ficha impressa, as informações serão transcritas na plataforma digital do Retiro de Mulheres IDAC 2027 para fins de controle e acompanhamento. No mesmo site, você poderá consultar as <a href="../regras/"><b>Regras de Participação e Convivência</b></a> e a <a href="../canc/"><b>Política de Cancelamento e Reembolso</b></a>. Se preferir, solicite o envio desses documentos à organização pelo WhatsApp.</p><p class="contato-coord"></p></div>
+    <p class="contato-curto"></p>
+  </section>
+</main>
+
+<script src="../assets/config.js"></script>
+<script src="../assets/comum.js"></script>
+<script src="ficha.js"></script>
+</body>
+</html>

@@ -212,10 +212,38 @@
     });
   }
 
+  /* ---------- status das inscrições no DABAR Gestão ----------
+     A caixa "Inscrições abertas" do evento no Gestão é o interruptor: a capa e a
+     ficha perguntam ao abrir. Devolve {situacao, vagas_restantes} ou null quando
+     não deu para saber (sem rede, Gestão fora do ar): aí a página segue como antes,
+     e o Gestão confere de novo no envio. */
+  const SITUACOES = ["aberto", "esgotado", "em-breve", "suspenso"];
+  const TEXTO_SITUACAO = {
+    "suspenso":  ["Inscrições suspensas", "As inscrições estão suspensas por um momento. Volte mais tarde."],
+    "em-breve":  ["Inscrições abrem em breve", "As inscrições ainda não estão abertas. Acompanhe os avisos da igreja."],
+    "esgotado":  ["Vagas esgotadas", "As vagas do retiro acabaram. Fale com a coordenação para entrar na lista de espera."]
+  };
+  async function statusInscricoes(cfg) {
+    if (!cfg.statusApi || pendente(cfg.statusApi) || typeof fetch === "undefined") return null;
+    const ctl = typeof AbortController !== "undefined" ? new AbortController() : null;
+    const t = ctl ? setTimeout(() => ctl.abort(), 6000) : null;
+    try {
+      const r = await fetch(cfg.statusApi, { cache: "no-store", signal: ctl ? ctl.signal : undefined });
+      if (!r.ok) return null;
+      const j = await r.json();
+      return j && SITUACOES.includes(j.situacao) ? j : null;
+    } catch (e) {
+      return null; // sem resposta: a página não esconde a ficha (o envio é conferido no Gestão)
+    } finally {
+      if (t) clearTimeout(t);
+    }
+  }
+
   const api = {
     semAcento, brl, pendente, tlv, crc16, payloadPix, novoCodigo, codigoValido,
     mascaraCpf, mascaraTel, mascaraCep, cpfValido, emailValido, telValido, cepValido,
-    idade, maxParcelasPix, cronograma, dataBr, dataIso, pendencias, mostrarAviso, infos, contato, preencheContato
+    idade, maxParcelasPix, cronograma, dataBr, dataIso, pendencias, mostrarAviso, infos, contato, preencheContato,
+    statusInscricoes, TEXTO_SITUACAO
   };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else { raiz.RM = api; infos(); }
