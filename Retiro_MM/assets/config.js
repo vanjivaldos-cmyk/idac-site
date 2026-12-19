@@ -51,12 +51,14 @@ window.CONFIG = {
   whatsapp:        "5561996681734",           // só números, com 55 e DDD
   whatsappExibido: "(61) 99668-1734",
 
-  // ---------- cartão de crédito (link do Cora) ----------
-  // O link do Cora é criado no app para cada inscrita (vale 7 dias) e enviado pelo WhatsApp.
-  // Valor no cartão = R$ 550 / (1 - 3,99%), arredondado: cobre a maior taxa do Cora (7 a 12x).
-  plataformaCartao: "Cora",
-  valorCartao:      573,                      // R$ 573,00
-  taxaCartaoMax:    "3,99%",
+  // ---------- cartão de crédito (PagBank) ----------
+  // Decisão do fundador (19/12/2026): a IDAC recebe os mesmos R$ 550 líquidos.
+  // Cartão = R$ 579,32: PagBank à vista 4,99% + R$ 0,40 (recebimento em 14 dias) = líquido R$ 550,01.
+  // No parcelado, os juros do parcelamento são de quem paga (padrão do PagBank).
+  // TEM DE SER O MESMO "valor no cartão" do evento no Gestão (é o Gestão que grava o valor).
+  plataformaCartao: "PagBank",
+  valorCartao:      579.32,                   // R$ 579,32
+  taxaCartaoMax:    "4,99% + R$ 0,40",
 
   // ---------- versão dos documentos aceitos (gravada com a inscrição) ----------
   versaoDocs:   "regras-2027-v1|politica-2027-v1|ficha-2027-v1",

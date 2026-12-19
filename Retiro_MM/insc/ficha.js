@@ -361,7 +361,7 @@
   function desenhaResumo() {
     const d = monta("");
     const sn = b => b ? "Sim" : "Não";
-    const formas = { "pix-vista": "À vista no Pix", "pix-mensal": "Pix mensal em " + d.pagamento.parcelas + "x", cartao: "Cartão de crédito (" + RM.brl(C.valorCartao) + ", link do Cora pelo WhatsApp)" };
+    const formas = { "pix-vista": "À vista no Pix", "pix-mensal": "Pix mensal em " + d.pagamento.parcelas + "x", cartao: "Cartão de crédito (" + RM.brl(C.valorCartao) + ", link do PagBank pelo WhatsApp)" };
     const linhas = [
       ["Nome", d.participante.nome], ["Nascimento / idade", RM.dataBr(d.participante.nascimento ? RM.dataIso(d.participante.nascimento) : null) + " · " + d.participante.idade + " anos"],
       ["CPF / RG", RM.mascaraCpf(d.participante.cpf) + " · " + doCad("rg", d.participante.rg)], ["Contato", doCad("tel", d.participante.telefone) + " · " + doCad("email", d.participante.email)],
