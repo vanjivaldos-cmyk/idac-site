@@ -52,8 +52,16 @@
     if (d.length <= 9) return d.slice(0, 3) + "." + d.slice(3, 6) + "." + d.slice(6);
     return d.slice(0, 3) + "." + d.slice(3, 6) + "." + d.slice(6, 9) + "-" + d.slice(9);
   }
+  /* só os dígitos do telefone brasileiro: tira o código do país (55) quando
+     vem junto (+55, autopreenchimento do celular); antes o 55 virava DDD e o
+     fim do número era cortado. 11 dígitos começando com 55 é o DDD 55 (RS). */
+  function digitosTel(v) {
+    let d = String(v).replace(/\D/g, "");
+    if (d.length > 11 && d.startsWith("55")) d = d.slice(2);
+    return d.slice(0, 11);
+  }
   function mascaraTel(v) {
-    const d = String(v).replace(/\D/g, "").slice(0, 11);
+    const d = digitosTel(v);
     if (d.length <= 2) return d;
     if (d.length <= 6) return "(" + d.slice(0, 2) + ") " + d.slice(2);
     if (d.length <= 10) return "(" + d.slice(0, 2) + ") " + d.slice(2, 6) + "-" + d.slice(6);
@@ -75,7 +83,7 @@
     return true;
   }
   const emailValido = v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(v).trim());
-  const telValido = v => String(v).replace(/\D/g, "").length >= 10;
+  const telValido = v => digitosTel(v).length >= 10;
   const cepValido = v => String(v).replace(/\D/g, "").length === 8;
 
   /* idade completa na data de referência (padrão: hoje, no horário local) */
@@ -241,7 +249,7 @@
 
   const api = {
     semAcento, brl, pendente, tlv, crc16, payloadPix, novoCodigo, codigoValido,
-    mascaraCpf, mascaraTel, mascaraCep, cpfValido, emailValido, telValido, cepValido,
+    mascaraCpf, mascaraTel, digitosTel, mascaraCep, cpfValido, emailValido, telValido, cepValido,
     idade, maxParcelasPix, cronograma, dataBr, dataIso, pendencias, mostrarAviso, infos, contato, preencheContato,
     statusInscricoes, TEXTO_SITUACAO
   };
