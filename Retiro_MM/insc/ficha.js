@@ -150,12 +150,12 @@
       c.classList.add("do-cadastro"); c.classList.remove("erro");
       if (el.dataset.phOrig === undefined) el.dataset.phOrig = el.placeholder || "";
       const base = mostra[id] ? mostra[id] + " " : "";
-      el.placeholder = base + "(do cadastro: deixe em branco)";
+      el.placeholder = base + "(do cadastro: preencha só se mudou)";
       el.dataset.cad = base + "(do cadastro)"; // o resumo da última etapa mostra este
     });
     $("membro-nao").classList.add("oculto");
     $("membro-ok").textContent = (teste ? "Modo de teste: cadastro fictício. " : "") +
-      "Cadastro encontrado. Os campos marcados já vêm do seu cadastro na IDAC: deixe em branco o que não mudou e preencha só o que mudou.";
+      "Cadastro encontrado. Os campos marcados já vêm do seu cadastro na IDAC: preencha só o que mudou ou estiver errado.";
     $("membro-ok").classList.remove("oculto");
   }
   ["cpf", "nasc"].forEach(id => $(id).addEventListener("input", saiDoCadastro));
