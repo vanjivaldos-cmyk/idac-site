@@ -69,7 +69,7 @@ window.CONFIG = {
   inscricaoApi:      "https://gestao.dabar.church/api/publico/inscricao-evento?evento=retiro-mm-2027",
   consultaMembroApi: "https://gestao.dabar.church/api/publico/consulta-membro?evento=retiro-mm-2027", // confere CPF + nascimento do membro
   statusApi:         "https://gestao.dabar.church/api/publico/status-evento?evento=retiro-mm-2027", // aberto/fechado e vagas restantes (a caixa "Inscrições abertas" do evento é o interruptor)
-  pagamentoApi:      "https://gestao.dabar.church/api/publico/pagamento-inscricao?evento=retiro-mm-2027", // cobranças da inscrição (Pix e boleto pela Cora, baixa automática; 21/12/2026)
+  pagamentoApi:      "https://gestao.dabar.church/api/publico/pagamento-inscricao?evento=retiro-mm-2027", // cobranças da inscrição (só Pix pela Cora, boleto nunca; baixa automática; 21/12/2026)
   eventoSlug:        "retiro-mm-2027",         // identificador do evento no Gestão
   turnstileSiteKey:  "0x4AAAAAAG3P9MefX9ZSrPt6" // Cloudflare Turnstile (anti-robô), chave pública; hostnames idac.bsb.br e www.idac.bsb.br
 };
