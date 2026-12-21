@@ -17,7 +17,6 @@
   .selo{font-size:14px;font-weight:600;padding:2px 10px;border-radius:999px;border:1px solid var(--linha)}
   .selo.ok{background:#e8f3ec;border-color:#9cc8ab;color:#1d5131}
   .selo.vencida{background:#fdecea;border-color:#e6a39d;color:#5c1510}
-  .linha-dig{font-family:ui-monospace,Consolas,monospace;font-size:14px;word-break:break-all;color:var(--texto-2)}
   .lista-parc{display:flex;flex-direction:column;gap:14px}
 </style>
 </head>
@@ -50,7 +49,7 @@
     </form>
   </section>
 
-  <!-- parcelas (Pix pela Cora; cobranças antigas podem ter também o boleto) -->
+  <!-- parcelas (só Pix pela Cora; o boleto nunca aparece, nem nas cobranças antigas que o têm) -->
   <section class="cartao oculto" id="sec-parcelas">
     <div class="painel" style="display:flex;flex-direction:column;gap:20px">
       <div class="intro">
@@ -65,6 +64,7 @@
       <div class="seguranca"><span class="ic">✓</span><span>O pagamento é reconhecido sozinho: depois de pagar, a parcela aparece como paga ao abrir esta página de novo (pode levar alguns minutos). <b>Não precisa mandar comprovante.</b></span></div>
       <p class="nota">Parcela paga depois do vencimento tem multa de 2% e juros de 1% ao mês, já calculados pelo banco no Pix.</p>
       <p class="ajuda" data-info>A parcela paga depois do vencimento tem multa de 2% e juros de 1% ao mês, proporcionais aos dias de atraso. Com 15 dias de atraso, a coordenação avisa pelo WhatsApp ou e-mail da ficha e dá 5 dias para regularizar. Sem isso, a inscrição pode ser cancelada e a vaga liberada, com devolução do que foi pago menos as despesas já assumidas e comprovadas. Todas as parcelas devem estar quitadas até 10/09/2027; não há pagamento no dia do retiro. Regra completa no item 1 da Política de Cancelamento e Reembolso.</p>
+      <p class="nota">Formas de pagamento: Pix ou cartão. Dinheiro, transferência ou depósito só combinando antes com a coordenação.</p>
       <p class="nota" style="margin:0">Dúvida sobre um pagamento? Fale pelo WhatsApp de inscrições <b class="v-whats"></b>.</p>
     </div>
   </section>
@@ -174,14 +174,7 @@
         const bPix = el("button", "btn btn-principal", "Copiar código Pix"); bPix.type = "button";
         bPix.addEventListener("click", () => copia(p.pix_copia_e_cola, aviso, "Código Pix copiado. Cole no aplicativo do banco, em Pix Copia e Cola."));
         botoes.append(bPix);
-        if (p.linha_digitavel) {
-          const bLin = el("button", "btn btn-secundario", "Copiar linha do boleto"); bLin.type = "button";
-          bLin.addEventListener("click", () => copia(p.linha_digitavel, aviso, "Linha digitável copiada."));
-          botoes.append(bLin);
-        }
         info.append(botoes, aviso);
-        if (p.url_boleto) { const a = el("a", null, "Abrir o boleto (PDF)"); a.href = p.url_boleto; a.target = "_blank"; a.rel = "noopener"; info.append(a); }
-        if (p.linha_digitavel) info.append(el("div", "linha-dig", p.linha_digitavel));
         corpo.append(qrw, info); det.append(corpo); card.append(det);
         det.addEventListener("toggle", () => {
           if (det.open && !qr.childElementCount) {
