@@ -405,7 +405,8 @@
   }
 
   function seguePagamento(codigo, d) {
-    const sessao = { codigo, nome: d.participante.nome, forma: d.pagamento.forma, parcelas: d.pagamento.parcelas, em: Date.now() };
+    // nascimento: a página de pagamento pede ao Gestão as cobranças com código + nascimento (só nesta aba)
+    const sessao = { codigo, nome: d.participante.nome, nascimento: d.participante.nascimento, forma: d.pagamento.forma, parcelas: d.pagamento.parcelas, em: Date.now() };
     try { sessionStorage.setItem("rm27-inscricao", JSON.stringify(sessao)); } catch (e) { /* sem sessionStorage: a página de pagamento pede o código */ }
     location.href = "../pgto/?c=" + encodeURIComponent(codigo);
   }
