@@ -241,6 +241,7 @@ mark.preencher{background:var(--aviso);border:1px dashed #c9a43a;padding:0 4px;b
 .contato-coord a{font-weight:600}
 .rodape-ficha .rotulo-linha,.rodape .rotulo-linha{justify-content:center}
 .rodape-curto{margin:0;font-weight:600;color:var(--texto)}
+.rodape-links{margin:8px 0 0;font-size:13px}.rodape-links a{color:var(--texto-2)}
 .rodape-ficha .info-texto,.rodape .info-texto{text-align:left;margin:8px auto 12px;max-width:620px}
 .info-texto p{margin:0 0 8px}
 .info-texto .contato-coord{align-items:flex-start;margin:0}
