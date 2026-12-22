@@ -18,6 +18,9 @@
   .selo.ok{background:#e8f3ec;border-color:#9cc8ab;color:#1d5131}
   .selo.vencida{background:#fdecea;border-color:#e6a39d;color:#5c1510}
   .lista-parc{display:flex;flex-direction:column;gap:14px}
+  .cc-linha{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media (max-width:560px){.cc-linha{grid-template-columns:1fr}}
+  #cc-parcelas{width:100%}
 </style>
 </head>
 <body>
@@ -69,14 +72,38 @@
     </div>
   </section>
 
-  <!-- Cartão: desligado até a homologação do PagBank; pedido pelo WhatsApp -->
+  <!-- Cartão: o cartão é CRIPTOGRAFADO NO NAVEGADOR com a chave pública do PagBank
+       (PagSeguro.encryptCard). Número, validade e código de segurança não têm "name",
+       não vão em formulário e nunca são enviados abertos: sai daqui só o cartão
+       criptografado, os 6 primeiros dígitos (para o PagBank calcular os juros),
+       o nome e o CPF do titular. Desligado (cartao-desligado): pedido pelo WhatsApp. -->
   <section class="cartao oculto" id="sec-cartao">
     <div class="painel" style="display:flex;flex-direction:column;gap:20px">
       <div class="passo">Pagar com cartão de crédito</div>
       <h2><em id="txt-valor-cc">R$ 579,32</em> em até <span id="txt-max-cc">9</span>x</h2>
-      <p class="nota" style="font-size:15px">O pagamento com cartão por esta página ainda não está disponível. Peça o link de pagamento pelo WhatsApp: a coordenação envia por lá. No parcelado, os juros do parcelamento são por conta de quem paga.</p>
-      <p class="ajuda" data-info>No cartão o valor é R$ 579,32, e não R$ 550,00: os R$ 29,32 a mais cobrem a taxa de 4,99% + R$ 0,40 que o PagBank desconta da IDAC, para a IDAC receber os mesmos R$ 550,00; no Pix não há taxa. Os dados do cartão são digitados na página do PagBank, não neste site.</p>
-      <a class="btn btn-principal" id="btn-cartao" target="_blank" rel="noopener" style="align-self:flex-start">Pedir o link pelo WhatsApp →</a>
+
+      <div id="cc-whats" class="oculto" style="display:flex;flex-direction:column;gap:20px">
+        <p class="nota" style="font-size:15px">O pagamento com cartão por esta página ainda não está disponível. Peça o link de pagamento pelo WhatsApp: a coordenação envia por lá. No parcelado, os juros do parcelamento são por conta de quem paga.</p>
+        <a class="btn btn-principal" id="btn-cartao" target="_blank" rel="noopener" style="align-self:flex-start">Pedir o link pelo WhatsApp →</a>
+      </div>
+
+      <div id="cc-pago" class="alerta oculto" role="status"></div>
+
+      <form id="cc-form" class="oculto" style="display:flex;flex-direction:column;gap:18px" novalidate autocomplete="on">
+        <p class="nota" style="font-size:15px;margin:0">À vista sem juros. No parcelado, os juros do parcelamento são por conta de quem paga e aparecem antes de confirmar.</p>
+        <div class="campo"><label for="cc-nome">Nome do titular (como está no cartão) <b>*</b></label><input id="cc-nome" autocomplete="cc-name" spellcheck="false" maxlength="80"><span class="msg">Informe o nome como está no cartão.</span></div>
+        <div class="campo"><label for="cc-cpf">CPF do titular do cartão <b>*</b></label><input id="cc-cpf" inputmode="numeric" maxlength="14" placeholder="000.000.000-00"><span class="msg">Confira o CPF do titular.</span></div>
+        <div class="campo"><label for="cc-numero">Número do cartão <b>*</b></label><input id="cc-numero" inputmode="numeric" autocomplete="cc-number" maxlength="23" placeholder="0000 0000 0000 0000"><span class="msg">Confira o número do cartão.</span></div>
+        <div class="cc-linha">
+          <div class="campo"><label for="cc-validade">Validade (MM/AA) <b>*</b></label><input id="cc-validade" inputmode="numeric" autocomplete="cc-exp" maxlength="5" placeholder="MM/AA"><span class="msg">Confira a validade.</span></div>
+          <div class="campo"><label for="cc-cvv">Código de segurança <b>*</b></label><input id="cc-cvv" inputmode="numeric" autocomplete="cc-csc" maxlength="4" placeholder="3 ou 4 dígitos"><span class="msg">Confira o código de segurança.</span></div>
+        </div>
+        <div class="campo"><label for="cc-parcelas">Parcelas <b>*</b></label><select id="cc-parcelas" disabled><option value="">Digite o número do cartão para ver as parcelas</option></select><span class="msg">Escolha o número de parcelas.</span></div>
+        <button type="submit" class="btn btn-principal" id="btn-pagar-cc" style="align-self:flex-start">Pagar com cartão</button>
+        <div id="msg-cc" class="alerta erro oculto" role="alert"></div>
+        <div class="seguranca"><span class="ic">✓</span><span>Os dados do cartão são criptografados no seu próprio aparelho, com a chave do PagBank, antes de sair dele. <b>Este site e o sistema da igreja não veem nem guardam</b> o número, a validade ou o código de segurança.</span></div>
+      </form>
+      <p class="ajuda" data-info>No cartão o valor é R$ 579,32, e não R$ 550,00: os R$ 29,32 a mais cobrem a taxa de 4,99% + R$ 0,40 que o PagBank desconta da IDAC, para a IDAC receber os mesmos R$ 550,00; no Pix não há taxa.</p>
     </div>
   </section>
 </main>
@@ -91,6 +118,8 @@
 <script src="../assets/config.js"></script>
 <script src="../assets/comum.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<!-- SDK do PagBank: criptografa o cartão no navegador (developer.pagbank.com.br, "Criptografia e chave pública") -->
+<script src="https://assets.pagseguro.com.br/checkout-sdk-js/rc/dist/browser/pagseguro.min.js"></script>
 <script>
 {
   const C = window.CONFIG, $ = id => document.getElementById(id);
@@ -142,6 +171,132 @@
     "pagamentos-desligados": "O pagamento por esta página está fora do ar no momento. Fale pelo WhatsApp de inscrições.",
     "dados-invalidos": "Confira o código e a data de nascimento.",
   };
+
+  /* ---------------- cartão criptografado ---------------- */
+  let chavePublica = null, binAtual = "", buscaPlanos = 0, pagando = false;
+  const digitos = v => String(v || "").replace(/\D/g, "");
+  const cpfOk = c => {
+    if (!/^\d{11}$/.test(c) || /^(\d)\1{10}$/.test(c)) return false;
+    for (const n of [9, 10]) { let s = 0; for (let i = 0; i < n; i++) s += Number(c[i]) * (n + 1 - i); if ((s * 10 % 11) % 10 !== Number(c[n])) return false; }
+    return true;
+  };
+  const luhn = n => { let s = 0, d = false; for (let i = n.length - 1; i >= 0; i--) { let x = Number(n[i]); if (d) { x *= 2; if (x > 9) x -= 9; } s += x; d = !d; } return s % 10 === 0; };
+  const ERROS_CC = {
+    "cartao-invalido": "O PagBank não aceitou os dados do cartão. Confira número, validade e código de segurança.",
+    "em-analise": "Já existe um pagamento com cartão desta inscrição em análise pelo PagBank. Aguarde a resposta antes de tentar de novo.",
+    "quitada": "Esta inscrição já está paga. Obrigada!",
+    "limite": "Muitas tentativas seguidas. Espere alguns minutos e tente de novo.",
+    "provedor": "O PagBank não respondeu agora. Nenhum valor foi cobrado. Tente de novo em alguns minutos.",
+    "dados-invalidos": "Confira os dados do titular e do cartão.",
+    "cartao-desligado": "O pagamento com cartão por esta página não está disponível agora. Fale pelo WhatsApp de inscrições.",
+  };
+  const ERROS_SDK = { INVALID_NUMBER: "cc-numero", INVALID_SECURITY_CODE: "cc-cvv", INVALID_EXPIRATION_MONTH: "cc-validade", INVALID_EXPIRATION_YEAR: "cc-validade", INVALID_HOLDER: "cc-nome" };
+  const msgCc = t => { $("msg-cc").textContent = t; $("msg-cc").classList.toggle("oculto", !t); };
+  const marca = (id, erro) => $(id).closest(".campo").classList.toggle("erro", erro);
+  const chamaApi = corpo => fetch(C.pagamentoApi, { method: "POST", cache: "no-store", headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(Object.assign({ evento: C.eventoSlug, codigo: codigo(), nascimento: nasc() }, corpo)) });
+
+  function mostraCartao(r) {
+    ["cc-whats", "cc-form", "cc-pago"].forEach(id => $(id).classList.add("oculto"));
+    const parcela = r && Array.isArray(r.parcelas) ? r.parcelas[0] : null;
+    if (parcela && parcela.quitada) { $("cc-pago").className = "alerta ok"; $("cc-pago").textContent = "Pagamento com cartão confirmado. Obrigada!"; return; }
+    if (r && r.cartao && r.cartao.chave_publica) {
+      chavePublica = r.cartao.chave_publica;
+      if (parcela) $("txt-valor-cc").textContent = RM.brl(parcela.valor);
+      $("cc-form").classList.remove("oculto");
+      return;
+    }
+    $("cc-whats").classList.remove("oculto");
+  }
+
+  async function carregaPlanos() {
+    const bin = digitos($("cc-numero").value).slice(0, 6);
+    if (bin.length < 6) { binAtual = ""; const s = $("cc-parcelas"); s.textContent = ""; s.append(el("option", null, "Digite o número do cartão para ver as parcelas")); s.options[0].value = ""; s.disabled = true; return; }
+    if (bin === binAtual) return;
+    binAtual = bin;
+    const vez = ++buscaPlanos, sel = $("cc-parcelas");
+    sel.disabled = true; sel.textContent = ""; sel.append(el("option", null, "Calculando as parcelas…")); sel.options[0].value = "";
+    try {
+      const resp = await chamaApi({ acao: "cartao-parcelas", bin });
+      let r = {}; try { r = await resp.json(); } catch (e) { r = {}; /* sem JSON: mensagem genérica abaixo */ }
+      if (vez !== buscaPlanos) return;
+      if (!resp.ok || !Array.isArray(r.planos)) { binAtual = ""; sel.options[0].textContent = "Não foi possível calcular as parcelas"; msgCc(ERROS_CC[r.erro] || "Não foi possível calcular as parcelas agora. Tente de novo."); return; }
+      sel.textContent = "";
+      r.planos.forEach(p => {
+        const o = el("option", null, p.parcelas === 1 ? "À vista: " + RM.brl(p.total) + " (sem juros)"
+          : p.parcelas + "x de " + RM.brl(p.valor_parcela) + (p.sem_juros ? " (sem juros)" : " (total " + RM.brl(p.total) + ", com juros)"));
+        o.value = String(p.parcelas); sel.append(o);
+      });
+      sel.disabled = false; msgCc("");
+    } catch (e) {
+      if (vez === buscaPlanos) { binAtual = ""; sel.options[0].textContent = "Sem conexão para calcular as parcelas"; }
+    }
+  }
+  $("cc-numero").addEventListener("input", () => {
+    const d = digitos($("cc-numero").value).slice(0, 19);
+    $("cc-numero").value = d.replace(/(\d{4})(?=\d)/g, "$1 ");
+    marca("cc-numero", false); carregaPlanos();
+  });
+  $("cc-validade").addEventListener("input", () => { const d = digitos($("cc-validade").value).slice(0, 4); $("cc-validade").value = d.length > 2 ? d.slice(0, 2) + "/" + d.slice(2) : d; marca("cc-validade", false); });
+  $("cc-cpf").addEventListener("input", () => marca("cc-cpf", false));
+  $("cc-nome").addEventListener("input", () => marca("cc-nome", false));
+  $("cc-cvv").addEventListener("input", () => { $("cc-cvv").value = digitos($("cc-cvv").value).slice(0, 4); marca("cc-cvv", false); });
+  $("cc-parcelas").addEventListener("change", () => marca("cc-parcelas", false));
+
+  $("cc-form").addEventListener("submit", async ev => {
+    ev.preventDefault();
+    if (pagando) return;
+    msgCc("");
+    const nome = $("cc-nome").value.trim().replace(/\s+/g, " "), cpf = digitos($("cc-cpf").value);
+    const numero = digitos($("cc-numero").value), val = digitos($("cc-validade").value), cvv = digitos($("cc-cvv").value);
+    const mes = Number(val.slice(0, 2)), ano = 2000 + Number(val.slice(2, 4)), parcelas = Number($("cc-parcelas").value);
+    const agora = new Date(), vencido = ano < agora.getFullYear() || (ano === agora.getFullYear() && mes < agora.getMonth() + 1);
+    const ok = {
+      "cc-nome": /^[A-Za-zÀ-ÿ][A-Za-zÀ-ÿ '.-]{1,79}$/.test(nome) && nome.includes(" "),
+      "cc-cpf": cpfOk(cpf),
+      "cc-numero": numero.length >= 13 && numero.length <= 19 && luhn(numero),
+      "cc-validade": val.length === 4 && mes >= 1 && mes <= 12 && !vencido,
+      "cc-cvv": /^\d{3,4}$/.test(cvv),
+      "cc-parcelas": parcelas >= 1 && parcelas <= 9,
+    };
+    Object.keys(ok).forEach(id => marca(id, !ok[id]));
+    if (Object.values(ok).includes(false)) return;
+    if (!window.PagSeguro || !chavePublica) { msgCc("Não foi possível carregar a proteção do cartão (PagBank). Recarregue a página e tente de novo."); return; }
+
+    // criptografa AQUI, no aparelho de quem paga; o número, a validade e o código não saem abertos
+    let cripto;
+    try {
+      cripto = PagSeguro.encryptCard({ publicKey: chavePublica, holder: nome, number: numero, expMonth: String(mes).padStart(2, "0"), expYear: String(ano), securityCode: cvv });
+    } catch (e) { cripto = { hasErrors: true, errors: [] }; /* SDK falhou: tratado como cartão não criptografado, nada é enviado */ }
+    if (!cripto || cripto.hasErrors || !cripto.encryptedCard) {
+      (cripto && cripto.errors || []).forEach(x => { if (ERROS_SDK[x.code]) marca(ERROS_SDK[x.code], true); });
+      msgCc("Confira os dados do cartão.");
+      return;
+    }
+    $("cc-cvv").value = ""; // o código de segurança não fica na tela
+
+    pagando = true; $("btn-pagar-cc").disabled = true; $("btn-pagar-cc").textContent = "Pagando…";
+    try {
+      const resp = await chamaApi({ acao: "cartao-pagar", bin: numero.slice(0, 6), cartao_criptografado: cripto.encryptedCard, parcelas, titular_nome: nome, titular_cpf: cpf });
+      let r = {}; try { r = await resp.json(); } catch (e) { r = {}; /* sem JSON: mensagem genérica abaixo */ }
+      if (!resp.ok) { msgCc(ERROS_CC[r.erro] || "Não foi possível concluir o pagamento agora. Tente de novo em alguns minutos."); return; }
+      if (r.situacao === "PAID") {
+        ["cc-nome", "cc-cpf", "cc-numero", "cc-validade"].forEach(id => { $(id).value = ""; });
+        $("cc-form").classList.add("oculto");
+        $("cc-pago").className = "alerta ok"; $("cc-pago").textContent = "Pagamento aprovado" + (r.parcelas > 1 ? " em " + r.parcelas + "x" : "") + ". Obrigada! A inscrição já aparece como paga.";
+        $("cc-pago").scrollIntoView({ behavior: "smooth", block: "center" });
+      } else if (r.situacao === "IN_ANALYSIS" || r.situacao === "AUTHORIZED" || r.situacao === "WAITING") {
+        $("cc-form").classList.add("oculto");
+        $("cc-pago").className = "alerta"; $("cc-pago").textContent = "Pagamento em análise pelo PagBank. Quando for aprovado, a inscrição aparece como paga nesta página. Não pague de novo.";
+      } else {
+        msgCc("Pagamento não autorizado" + (r.mensagem ? " (" + r.mensagem + ")" : "") + ". Nada foi cobrado. Confira os dados ou use outro cartão.");
+      }
+    } catch (e) {
+      msgCc("Sem conexão com o sistema de pagamento. Abra esta página de novo antes de tentar outra vez, para ver se o pagamento entrou.");
+    } finally {
+      pagando = false; $("btn-pagar-cc").disabled = false; $("btn-pagar-cc").textContent = "Pagar com cartão";
+    }
+  });
 
   function desenha(r) {
     $("sec-parcelas").classList.remove("oculto");
@@ -213,7 +368,7 @@
       });
       let r = {};
       try { r = await resp.json(); } catch (e) { r = {}; /* resposta sem JSON: cai na mensagem genérica abaixo */ }
-      if (r.erro === "cartao-desligado" || (resp.ok && r.forma === "cartao")) { $("sec-cartao").classList.remove("oculto"); $("sec-cartao").scrollIntoView({ behavior: "smooth" }); return; }
+      if (r.erro === "cartao-desligado" || (resp.ok && r.forma === "cartao")) { mostraCartao(resp.ok ? r : null); $("sec-cartao").classList.remove("oculto"); $("sec-cartao").scrollIntoView({ behavior: "smooth" }); return; }
       if (!resp.ok || !Array.isArray(r.parcelas)) { mostraErro(ERROS[r.erro] || "Não foi possível buscar as parcelas agora. Tente de novo em alguns minutos."); return; }
       desenha(r);
     } catch (e) {
