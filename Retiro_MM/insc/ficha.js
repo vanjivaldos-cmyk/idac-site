@@ -9,6 +9,11 @@
   const etapas = [...document.querySelectorAll(".etapa")];
   let atual = 0;
 
+  /* Contagem de acessos (assets/contagem.js): avisa só o número da etapa, que começou e que
+     enviou, nunca o que foi digitado. Sem ninguém ouvindo, não faz nada. */
+  const conta = detail => { try { document.dispatchEvent(new CustomEvent("rm-ficha", { detail })); } catch (e) { /* a contagem nunca atrapalha a ficha */ } };
+  form.addEventListener("input", () => conta({ comecou: true }), { once: true });
+
   /* ---------- textos vindos do CONFIG ---------- */
   function preencheTexto(sel, valor, provisorio) {
     document.querySelectorAll(sel).forEach(el => {
@@ -291,6 +296,7 @@
   /* ---------- navegação ---------- */
   function mostra(i) {
     atual = i;
+    if (i > 0 && !soOlhar) conta({ etapa: i + 1 });
     etapas.forEach((e, k) => e.classList.toggle("oculto", k !== i));
     $("rot-etapa").textContent = "Etapa " + (i + 1) + " de " + etapas.length;
     $("rot-nome").textContent = etapas[i].dataset.titulo;
@@ -446,6 +452,7 @@
         return;
       }
       const codigo = await grava(dados);
+      conta({ enviou: true });
       form.reset();
       seguePagamento(codigo, dados);
     } catch (err) {
