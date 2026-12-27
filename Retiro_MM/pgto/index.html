@@ -22,7 +22,7 @@
 </head>
 <body>
 <header class="topo">
-  <a href="../">← Retiro de Mulheres 2027</a>
+  <a href="../">← Voltar</a>
   <span class="logos"><img class="logo logo-mm" src="../brand/logo_ministerio_mulher_branco.svg" alt="Ministério da Mulher" width="692" height="325"><span class="sep" aria-hidden="true"></span><img class="logo logo-idac" src="../brand/logo_idac_3d.png" alt="Igreja de Deus Águas Claras (IDAC)" width="800" height="877"></span>
 </header>
 
@@ -69,14 +69,15 @@
     </div>
   </section>
 
-  <!-- Cartão: desligado até a homologação do PagBank; pedido pelo WhatsApp -->
+  <!-- Cartão: desligado até a homologação do PagBank; aviso de previsão (27/12/2026) -->
   <section class="cartao oculto" id="sec-cartao">
     <div class="painel" style="display:flex;flex-direction:column;gap:20px">
       <div class="passo">Pagar com cartão de crédito</div>
       <h2><em id="txt-valor-cc">R$ 579,32</em> em até <span id="txt-max-cc">9</span>x</h2>
-      <p class="nota" style="font-size:15px">O pagamento com cartão por esta página ainda não está disponível. Peça o link de pagamento pelo WhatsApp: a coordenação envia por lá. No parcelado, os juros do parcelamento são por conta de quem paga.</p>
+      <p class="alerta rosa" id="aviso-cartao"><b>Cartão: previsto para o início de janeiro.</b> Faça sua inscrição agora e pague quando liberar. Sua vaga fica guardada até lá. Quer pagar já? Use o Pix: R$&nbsp;550,00.</p>
+      <p class="nota" style="font-size:15px">No parcelado, os juros do parcelamento são por conta de quem paga.</p>
       <p class="ajuda" data-info>No cartão o valor é R$ 579,32, e não R$ 550,00: os R$ 29,32 a mais cobrem a taxa de 4,99% + R$ 0,40 que o PagBank desconta da IDAC, para a IDAC receber os mesmos R$ 550,00; no Pix não há taxa. Os dados do cartão são digitados na página do PagBank, não neste site.</p>
-      <a class="btn btn-principal" id="btn-cartao" target="_blank" rel="noopener" style="align-self:flex-start">Pedir o link pelo WhatsApp →</a>
+      <a class="btn btn-principal" id="btn-cartao" target="_blank" rel="noopener" style="align-self:flex-start">Trocar para o Pix pelo WhatsApp&nbsp;→</a>
     </div>
   </section>
 </main>
@@ -124,7 +125,7 @@
 
   function linkCartao() {
     const cod = codigo();
-    const msg = "Olá! Quero pagar a inscrição do Retiro de Mulheres 2027 no cartão de crédito (" + RM.brl(C.valorCartao) + "). Código: " + (cod || "(informe)") + ". Em quantas parcelas: ";
+    const msg = "Olá! Fiz a inscrição do Retiro de Mulheres 2027 no cartão e quero trocar para o Pix (" + RM.brl(C.valor) + "). Código: " + (cod || "(informe)") + ".";
     $("btn-cartao").href = RM.pendente(C.whatsapp) ? "#" : "https://wa.me/" + C.whatsapp + "?text=" + encodeURIComponent(msg);
   }
 

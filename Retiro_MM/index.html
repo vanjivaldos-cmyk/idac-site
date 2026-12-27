@@ -36,8 +36,12 @@
       </div>
     </div>
     <div class="hero-logos">
-      <img class="logo-mm-grande" src="brand/logo_ministerio_mulher_branco.svg" alt="Ministério da Mulher" width="692" height="325">
-      <img class="logo-idac-3d" src="brand/logo_idac_3d.png" alt="Igreja de Deus Águas Claras (IDAC)" width="800" height="877">
+      <div class="hero-marcas">
+        <img class="logo-mm-grande" src="brand/logo_ministerio_mulher_branco.svg" alt="Ministério da Mulher" width="692" height="325">
+        <span class="hero-traco" aria-hidden="true"></span>
+        <img class="logo-idac-3d" src="brand/logo_idac_3d.png" alt="Igreja de Deus Águas Claras (IDAC)" width="800" height="877">
+      </div>
+      <div class="hero-despertar"><img src="brand/logo_despertar_retiro_2027.webp" alt="Despertar, Retiro de Mulheres IDAC 2027" width="640" height="750"></div>
     </div>
   </div>
 </header>
@@ -70,7 +74,7 @@
       <ul class="fato-lista">
         <li>À vista no Pix</li>
         <li id="txt-pix-mensal">Pix mensal em parcelas</li>
-        <li id="txt-cartao">Cartão: R$ 579,32 em até 9x (juros do parcelamento por conta de quem paga)</li>
+        <li id="txt-cartao">Cartão: R$ 579,32 em até 9x (juros do parcelamento por conta de quem paga) · previsto para o início de janeiro</li>
       </ul>
     </div>
   </section>
@@ -110,8 +114,8 @@
   {
     const nc = RM.maxParcelasPix(C);
     const el = document.getElementById("txt-cartao");
-    el.textContent = nc <= 1 ? "Cartão: " + RM.brl(C.valorCartao) + " à vista"
-                             : "Cartão: " + RM.brl(C.valorCartao).replace(",00", "") + " em até " + nc + "x (juros do parcelamento por conta de quem paga)";
+    el.textContent = nc <= 1 ? "Cartão: " + RM.brl(C.valorCartao) + " à vista · previsto para o início de janeiro"
+                             : "Cartão: " + RM.brl(C.valorCartao).replace(",00", "") + " em até " + nc + "x (juros do parcelamento por conta de quem paga) · previsto para o início de janeiro";
   }
   /* Pix mensal: o número de parcelas cai com o tempo, porque a última vence até 10/09/2027.
      Mostra o máximo de hoje e até quando ele vale. */
