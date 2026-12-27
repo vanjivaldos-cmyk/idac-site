@@ -166,7 +166,14 @@
       b.setAttribute("aria-expanded", "false"); b.setAttribute("aria-controls", id);
       b.setAttribute("aria-label", "Mais informações: " + alvo.textContent.replace(/\*/g, "").trim());
       let fixo = false;
-      const mostra = abre => { b.setAttribute("aria-expanded", String(abre)); p.hidden = !abre; };
+      const mostra = abre => {
+        b.setAttribute("aria-expanded", String(abre)); p.hidden = !abre; p.style.translate = "";
+        if (!abre) return;
+        // no celular, puxa o balão para dentro se ele passar da borda da tela
+        const r = p.getBoundingClientRect(), larg = document.documentElement.clientWidth;
+        const dx = r.left < 8 ? 8 - r.left : Math.min(0, larg - 8 - r.right);
+        if (dx) p.style.translate = dx + "px";
+      };
       b.addEventListener("click", e => { e.preventDefault(); e.stopPropagation(); fixo = !fixo; mostra(fixo); });
       const linha = document.createElement("div"); linha.className = "rotulo-linha";
       alvo.replaceWith(linha); linha.append(alvo, b, p);
