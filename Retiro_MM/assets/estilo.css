@@ -53,6 +53,9 @@ h1 em,h2 em{font-style:normal;color:inherit;font-weight:inherit}
 body.com-logo-evento{background-size:100% 160px}
 .com-logo-evento .cabecalho{z-index:-1;border-image:linear-gradient(#B4266B,#B4266B) fill 0/0/0 100vw 56px}
 .com-logo-evento .junto{white-space:nowrap}
+/* a linha quebrou logo depois do ponto (ficha.js): sem ponto solto no fim */
+.com-logo-evento .quebrou .ponto{display:none}
+.com-logo-evento .quebrou .valor-data{display:block}
 .logo-evento{align-self:flex-start;width:100px;height:auto;display:block;background:#fff;border-radius:var(--raio-p);padding:5px}
 @media(min-width:561px){.logo-evento{margin-left:4px}}
 @media(min-width:1024px){
@@ -270,7 +273,7 @@ mark.preencher{background:var(--aviso);border:1px dashed #c9a43a;padding:0 4px;b
    ========================================================= */
 body.home{background:var(--fundo)}
 .hero{position:relative;overflow:hidden;background:var(--rosa);color:#fff;padding-bottom:120px}
-.veu{position:absolute;right:-180px;top:0;height:100%;width:80%;min-width:420px;pointer-events:none}
+.veu{position:absolute;right:-180px;top:0;height:100%;width:80%;min-width:420px;overflow:visible;pointer-events:none}
 .hero-topo,.hero-corpo{position:relative;max-width:1200px;margin:0 auto;padding:28px 32px 0}
 .hero-topo a{color:#fff;text-decoration:none;font-size:15px;font-weight:600;display:inline-flex;align-items:center;gap:8px;min-height:44px}
 .hero-topo a:hover{text-decoration:underline}

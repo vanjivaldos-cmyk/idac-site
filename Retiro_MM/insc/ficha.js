@@ -42,6 +42,18 @@
     $("inscricoes-fechadas").classList.remove("oculto");
   });
 
+  /* Topo: quando a linha da data quebra logo depois do "·", esconde esse ponto. */
+  {
+    const linha = document.querySelector(".cabecalho p"), ponto = linha.querySelector(".ponto"), valor = linha.querySelector(".valor-data strong");
+    const ajusta = () => {
+      linha.classList.remove("quebrou");
+      linha.classList.toggle("quebrou", ponto.getClientRects()[0].bottom <= valor.getClientRects()[0].top + 4);
+    };
+    ajusta();
+    addEventListener("resize", ajusta);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(ajusta);
+  }
+
   const gestaoPronto = !RM.pendente(C.inscricaoApi);
   const pend = RM.pendencias(C, ["cnpj", "prazoSaude", "canalLgpd", "vagas", "inscricaoApi"]);
   RM.mostrarAviso($("aviso-config"), pend,
