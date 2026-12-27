@@ -166,10 +166,21 @@
       b.setAttribute("aria-expanded", "false"); b.setAttribute("aria-controls", id);
       b.setAttribute("aria-label", "Mais informações: " + alvo.textContent.replace(/\*/g, "").trim());
       let fixo = false;
-      const mostra = abre => { b.setAttribute("aria-expanded", String(abre)); p.hidden = !abre; };
-      b.addEventListener("click", e => { e.preventDefault(); e.stopPropagation(); fixo = b.getAttribute("aria-expanded") !== "true"; mostra(fixo); });
+      const mostra = abre => {
+        b.setAttribute("aria-expanded", String(abre)); p.hidden = !abre; p.style.translate = "";
+        if (!abre) return;
+        // no celular, puxa o balão para dentro se ele passar da borda da tela
+        const r = p.getBoundingClientRect(), larg = document.documentElement.clientWidth;
+        const dx = r.left < 8 ? 8 - r.left : Math.min(0, larg - 8 - r.right);
+        if (dx) p.style.translate = dx + "px";
+      };
+      b.addEventListener("click", e => { e.preventDefault(); e.stopPropagation(); fixo = !fixo; mostra(fixo); });
       const linha = document.createElement("div"); linha.className = "rotulo-linha";
       alvo.replaceWith(linha); linha.append(alvo, b, p);
+      // Tocar fora ou apertar Esc fecha. pointerdown, porque o Safari do iPhone não manda click de área comum.
+      const fecha = () => { fixo = false; mostra(false); };
+      document.addEventListener("pointerdown", e => { if (!p.hidden && !b.contains(e.target) && !p.contains(e.target)) fecha(); }, true);
+      document.addEventListener("keydown", e => { if (e.key === "Escape" && !p.hidden) fecha(); });
       // No computador, basta passar o mouse no (i) para ler; o clique deixa aberto.
       const temMouse = typeof matchMedia === "function" && matchMedia("(hover: hover) and (pointer: fine)").matches;
       if (temMouse) {
