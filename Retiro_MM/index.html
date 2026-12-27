@@ -70,7 +70,7 @@
       <ul class="fato-lista">
         <li>À vista no Pix</li>
         <li id="txt-pix-mensal">Pix mensal em parcelas</li>
-        <li id="txt-cartao">Cartão: R$ 579,32 em até 9x (juros do parcelamento por conta de quem paga)</li>
+        <li id="txt-cartao">Cartão: R$ 579,32 em até 9x (juros do parcelamento por conta de quem paga) · previsto para o início de janeiro</li>
       </ul>
     </div>
   </section>
@@ -110,8 +110,8 @@
   {
     const nc = RM.maxParcelasPix(C);
     const el = document.getElementById("txt-cartao");
-    el.textContent = nc <= 1 ? "Cartão: " + RM.brl(C.valorCartao) + " à vista"
-                             : "Cartão: " + RM.brl(C.valorCartao).replace(",00", "") + " em até " + nc + "x (juros do parcelamento por conta de quem paga)";
+    el.textContent = nc <= 1 ? "Cartão: " + RM.brl(C.valorCartao) + " à vista · previsto para o início de janeiro"
+                             : "Cartão: " + RM.brl(C.valorCartao).replace(",00", "") + " em até " + nc + "x (juros do parcelamento por conta de quem paga) · previsto para o início de janeiro";
   }
   /* Pix mensal: o número de parcelas cai com o tempo, porque a última vence até 10/09/2027.
      Mostra o máximo de hoje e até quando ele vale. */
