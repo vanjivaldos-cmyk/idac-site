@@ -26,15 +26,15 @@ b,strong{font-weight:600}
 
 /* topo */
 .topo{max-width:1040px;margin:0 auto;padding:20px;display:flex;justify-content:space-between;align-items:center;gap:12px 20px;flex-wrap:wrap}
-.topo a{font-size:15px;font-weight:500;text-decoration:none;color:#fff}
+.topo a{display:inline-flex;align-items:center;min-height:44px;white-space:nowrap;font-size:15px;font-weight:500;text-decoration:none;color:#fff}
 .topo a:hover{text-decoration:underline}
 .topo .marca{font-size:17px;font-weight:700;color:#fff}
 .logos{display:flex;align-items:center;gap:16px}
 .logos .logo{height:56px;width:auto;display:block}
 .logos .sep{width:1px;align-self:stretch;background:rgba(255,255,255,.55)}
 @media(min-width:768px){.logos .logo{height:72px}.logos{gap:20px}}
-/* celular: logos centralizadas em cima, link de voltar embaixo */
-@media(max-width:560px){.topo{flex-direction:column-reverse;justify-content:center;padding:18px 16px 4px}}
+/* celular: link de voltar no canto esquerdo, na mesma linha das logos */
+@media(max-width:560px){.topo{flex-wrap:nowrap;gap:12px;padding:18px 16px 4px}.topo a{padding-right:8px}.logos{gap:14px}}
 
 /* cabeçalho */
 main{max-width:1040px;margin:0 auto;padding:16px 16px 96px;display:flex;flex-direction:column;gap:32px;position:relative;z-index:0}
@@ -287,12 +287,32 @@ body.home{background:var(--fundo)}
 .btn-contorno{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.7);min-height:56px}
 .btn-contorno:hover{background:rgba(255,255,255,.12)}
 .btn:focus-visible{outline-color:#fff}
-.hero-logos{flex:0 1 420px;display:flex;flex-direction:column;align-items:flex-end;justify-content:space-between;gap:32px}
-.logo-mm-grande{width:396px;max-width:100%;height:auto;display:block;filter:drop-shadow(0 6px 18px rgba(80,0,40,.25))}
-.logo-idac-3d{height:120px;width:auto;display:block;filter:drop-shadow(0 2px 3px rgba(50,0,25,.55)) drop-shadow(0 8px 18px rgba(50,0,25,.45))}
+/* coluna da direita: logos, quadro Despertar e cartão "Inscrição" com as mesmas bordas.
+   Computador (1024px ou mais): largura da 3ª coluna de .fatos, (100% - 2 espaços de 20px) / 3; a
+   coluna sobe 68px até a linha do "Voltar ao site" e para 27px acima do cartão, sem mexer nos cartões.
+   Tablet em pé: abaixo do título, no eixo central. Celular: acima de "Ficha de inscrição". */
+.hero-logos{flex:1 1 100%;display:flex;flex-direction:column;align-items:center;gap:20px}
+.hero-marcas{display:flex;align-items:center;justify-content:center;gap:20px}
+.hero-traco{width:1px;height:64px;background:rgba(255,255,255,.55)}
+.hero-despertar{background:#fff;border-radius:28px;padding:12px;box-shadow:var(--sombra)}
+.hero-despertar img{display:block;height:230px;width:auto;margin:0 auto}
+@media(min-width:1024px){
+  .hero-corpo{flex-wrap:nowrap;gap:20px}
+  .hero-texto{flex:1 1 0}
+  .hero-logos{flex:0 0 calc((100% - 40px)/3);align-items:stretch;gap:27px;height:419px;margin:-68px 0 -13px}
+  .hero-marcas{justify-content:space-between;gap:0}
+  .hero-traco{height:84px}
+  .hero-marcas .logo-mm-grande,.hero-marcas .logo-idac-3d{height:84px}
+  .hero-despertar{flex:1 1 0;min-height:0}
+  .hero-despertar img{height:100%}
+}
+.logo-mm-grande{height:64px;width:auto;display:block;filter:drop-shadow(0 6px 18px rgba(80,0,40,.25))}
+.logo-idac-3d{height:64px;width:auto;display:block;filter:drop-shadow(0 2px 3px rgba(50,0,25,.55)) drop-shadow(0 8px 18px rgba(50,0,25,.45))}
 
 .home-main{max-width:1200px;margin:-80px auto 0;padding:0 32px 64px;gap:40px}
-.home .fatos{gap:20px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.home .fatos{gap:20px;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr))}
+@media(max-width:1023px){.home .fato-preco{grid-column:1/-1}}
+@media(min-width:1024px){.home .fatos{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .home .fato small{font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;margin-bottom:14px}
 .home .fato-sub{font-size:17px}
 .fato-pre{font-family:var(--titulo);font-style:italic;font-size:24px;line-height:1.1;color:var(--magenta)}
@@ -319,11 +339,15 @@ body.home{background:var(--fundo)}
 @media(max-width:760px){
   .hero{padding-bottom:100px}
   .hero-topo,.hero-corpo{padding-left:20px;padding-right:20px}
-  .hero-corpo{gap:20px;padding-top:8px}
+  .hero-corpo{gap:12px;padding-top:2px}
   .hero-texto{padding-top:0}
-  .hero-logos{order:-1;flex:1 1 100%;flex-direction:row;align-items:center;justify-content:space-between}
-  .logo-mm-grande{width:200px}
-  .logo-idac-3d{height:72px}
+  .hero-topo{padding-top:10px}
+  .hero-logos{order:-1;gap:10px}
+  .hero-marcas .logo-mm-grande,.hero-marcas .logo-idac-3d,.hero-traco{height:50px}
+  .hero-despertar{width:170px;padding:7px;border-radius:20px}
+  .hero-despertar img{width:100%;height:auto}
+  .sobretitulo{margin-bottom:8px}
+  .hero-botoes{margin-top:14px}
   .veu{opacity:.4}
   .home-main{padding:0 16px 56px}
 }
