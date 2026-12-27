@@ -22,12 +22,11 @@
   <div class="hero-topo">
     <a id="lnk-voltar" href="https://idac.bsb.br">
       <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
-      Voltar ao site
+      Voltar
     </a>
   </div>
   <div class="hero-corpo">
     <div class="hero-texto">
-      <p class="sobretitulo"><span aria-hidden="true"></span>Ficha de inscrição</p>
       <h1><span class="h1-linha1">Retiro de</span>Mulheres <em>2027</em></h1>
       <div class="hero-botoes">
         <a class="btn btn-branco" href="insc/">Fazer minha inscrição
@@ -54,14 +53,11 @@
       <small>Data</small>
       <strong class="fato-grande">24 a 26</strong>
       <span class="fato-sub">setembro de 2027</span>
-      <div class="dias" aria-hidden="true">
-        <span><i>SEX</i><b>24</b></span><span><i>SÁB</i><b>25</b></span><span><i>DOM</i><b>26</b></span>
-      </div>
+      <span class="fato-sub">Sexta a domingo</span>
     </div>
     <div class="fato">
       <small>Local</small>
-      <span class="fato-pre">Chácara</span>
-      <strong class="fato-medio">Shekinah</strong>
+      <strong class="fato-medio">Chácara Shekinah</strong>
       <span class="fato-sub">Distrito Federal</span>
       <a class="fato-mapa" href="https://www.google.com/maps/search/?api=1&amp;query=Ch%C3%A1cara+Shekinah+Jardim+Bot%C3%A2nico&amp;query_place_id=ChIJ-7R3AKEgWpMRVj2IuydKULc" target="_blank" rel="noopener">
         <span class="fato-mapa-ic"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span>
@@ -70,11 +66,10 @@
     </div>
     <div class="fato fato-preco" id="inscricao">
       <div class="fato-preco-topo"><small>Inscrição</small><span id="txt-vagas" class="fato-vagas"></span></div>
-      <strong class="preco"><span>R$</span>550<span>,00</span></strong>
+      <div class="fato-avista"><strong class="preco"><span>R$</span>550<span>,00</span></strong><span>à vista no Pix</span></div>
       <ul class="fato-lista">
-        <li>À vista no Pix</li>
-        <li id="txt-pix-mensal">Pix mensal em parcelas</li>
-        <li id="txt-cartao">Cartão: R$ 579,32 em até 9x (juros do parcelamento por conta de quem paga) · previsto para o início de janeiro</li>
+        <li id="li-pix-mensal"><span id="txt-pix-mensal">Pix mensal em até 9x</span><p class="ajuda" id="info-pix-mensal" data-info>Em até 9x para inscrições até 31/01. Depois, uma parcela a menos a cada mês, para quitar até 10/09/2027.</p></li>
+        <li><span id="txt-cartao">Cartão: R$ 579,32 em até 9x</span><p class="ajuda" id="info-cartao" data-info>Previsto para o início de janeiro. Os juros do parcelamento são por conta de quem paga.</p><span class="fato-etiqueta">em janeiro</span></li>
       </ul>
     </div>
   </section>
@@ -114,8 +109,8 @@
   {
     const nc = RM.maxParcelasPix(C);
     const el = document.getElementById("txt-cartao");
-    el.textContent = nc <= 1 ? "Cartão: " + RM.brl(C.valorCartao) + " à vista · previsto para o início de janeiro"
-                             : "Cartão: " + RM.brl(C.valorCartao).replace(",00", "") + " em até " + nc + "x (juros do parcelamento por conta de quem paga) · previsto para o início de janeiro";
+    el.textContent = "Cartão: " + (nc <= 1 ? RM.brl(C.valorCartao) + " à vista" : RM.brl(C.valorCartao).replace(",00", "") + " em até " + nc + "x");
+    el.parentElement.querySelector(".info").setAttribute("aria-label", "Mais informações: " + el.textContent);
   }
   /* Pix mensal: o número de parcelas cai com o tempo, porque a última vence até 10/09/2027.
      Mostra o máximo de hoje e até quando ele vale. */
@@ -123,14 +118,13 @@
     const hoje = new Date(); hoje.setHours(12, 0, 0, 0);
     const n = RM.maxParcelasPix(C, hoje);
     const el = document.getElementById("txt-pix-mensal");
-    if (n <= 1) el.remove();
+    if (n <= 1) document.getElementById("li-pix-mensal").remove();
     else {
       let d = new Date(hoje);
       for (let i = 0; i < 400; i++) { const p = new Date(d); p.setDate(p.getDate() + 1); if (RM.maxParcelasPix(C, p) !== n) break; d = p; }
-      el.textContent = "Pix mensal em até " + n + "x, para inscrições até " + d.toLocaleDateString("pt-BR", { day: "2-digit", month: "2-digit" });
-      const dica = document.createElement("span"); dica.className = "fato-dica";
-      dica.textContent = "Depois, uma parcela a menos a cada mês, para quitar até 10/09/2027.";
-      el.appendChild(dica);
+      el.textContent = "Pix mensal em até " + n + "x";
+      el.parentElement.querySelector(".info").setAttribute("aria-label", "Mais informações: " + el.textContent);
+      document.getElementById("info-pix-mensal").textContent = "Em até " + n + "x para inscrições até " + d.toLocaleDateString("pt-BR", { day: "2-digit", month: "2-digit" }) + ". Depois, uma parcela a menos a cada mês, para quitar até 10/09/2027.";
     }
   }
   RM.mostrarAviso(document.getElementById("aviso-config"),
