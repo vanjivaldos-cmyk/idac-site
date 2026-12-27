@@ -47,10 +47,19 @@ h1 em,h2 em{font-style:normal;color:inherit;font-weight:inherit}
 .cabecalho h1 em{color:var(--ouro)}
 .cabecalho p{margin:0;max-width:620px;font-size:17px;line-height:1.6;color:#fff}
 .cabecalho strong{color:#fff}
-/* logo do evento na ficha: quadro branco; a faixa magenta do fundo cresce a altura da logo, para a data seguir legível */
-.logo-evento{width:200px;height:auto;display:block;background:#fff;border-radius:var(--raio);padding:10px}
-body.com-logo-evento{background-size:100% 685px}
-@media(min-width:768px){.logo-evento{width:300px;padding:14px}body.com-logo-evento{background-size:100% 801px}}
+/* logo do evento na ficha: no canto esquerdo, abaixo do link de voltar. A faixa magenta
+   acompanha o conteúdo do cabeçalho (border-image não cria rolagem lateral) e termina
+   24px depois do começo do cartão, em vez da altura fixa do body. */
+body.com-logo-evento{background-size:100% 160px}
+.com-logo-evento .cabecalho{z-index:-1;border-image:linear-gradient(#B4266B,#B4266B) fill 0/0/0 100vw 56px}
+.com-logo-evento .junto{white-space:nowrap}
+.logo-evento{align-self:flex-start;width:100px;height:auto;display:block;background:#fff;border-radius:var(--raio-p);padding:5px}
+@media(min-width:561px){.logo-evento{margin-left:4px}}
+@media(min-width:1024px){
+  .com-logo-evento .cabecalho{margin-top:-25px}
+  .com-logo-evento .cabecalho p{max-width:none;white-space:nowrap}
+  .logo-evento{position:absolute;left:4px;top:-23px;margin:0;width:155px;padding:7px}
+}
 /* bolhas antigas desligadas */
 .cabecalho:before,.cabecalho:after{display:none;content:"";position:absolute;z-index:-1;border-radius:50%;filter:blur(2px);pointer-events:none}
 .cabecalho:before{width:240px;height:240px;left:-60px;top:-40px;background:radial-gradient(circle at 40% 40%,rgba(244,182,207,.45),rgba(244,182,207,0) 70%)}
