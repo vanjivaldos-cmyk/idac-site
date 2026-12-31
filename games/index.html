@@ -2015,7 +2015,7 @@
             if (bingo && eraBingo) z = Math.min(z, ajusteAtual);
             eraBingo = bingo;
             aplicar(z);
-            while (z > 0.5 && document.documentElement.scrollHeight > window.innerHeight + 2) {
+            while (z > 0.4 && document.documentElement.scrollHeight > window.innerHeight + 2) {
                 z -= 0.05;
                 aplicar(z);
             }
