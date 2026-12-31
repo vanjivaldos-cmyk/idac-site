@@ -9,7 +9,7 @@
     <!-- Twemoji - Emojis do Twitter (coloridos e consistentes) -->
     <script src="https://cdn.jsdelivr.net/npm/@twemoji/api@17.0.3/dist/twemoji.min.js" crossorigin="anonymous"></script>
     
-    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Exo+2:wght@300;400;500;600;700&family=Audiowide&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Exo+2:wght@300;400;500;600;700&family=Audiowide&family=Righteous&family=Bangers&display=swap" rel="stylesheet">
     <style>
         :root {
             --bg-primary: #1a1a4a;
@@ -3886,8 +3886,6 @@ function executeBingoCardsGeneration() {
             <div class="cards-container">
     `;
     
-    const bingoImageUrl = new URL('images/BingoBiblico.png', location.href).href;
-    
     for (let c = 0; c < numCartelas; c++) {
         const cardItems = [...generatedCards[c]];
         // Inserir célula central (posição 12 em grid 5x5)
@@ -3903,7 +3901,7 @@ function executeBingoCardsGeneration() {
                         if (item.type === 'center') {
                             return `
                                 <div class="cell center-cell">
-                                    <img src="${bingoImageUrl}" alt="Bingo Bíblico">
+                                    <img alt="">
                                     <span class="cell-name">IDAC</span>
                                 </div>
                             `;
@@ -3923,22 +3921,28 @@ function executeBingoCardsGeneration() {
     
     cardsHTML += '</div></body></html>';
     
-    // Abrir em uma janela popup independente
-    const win = window.open('', 'CartalasBingo', 'width=900,height=700,scrollbars=yes,resizable=yes');
-    if (win) {
-        win.document.write(cardsHTML);
-        win.document.close();
-        win.focus();
-    } else {
-        // Se popup foi bloqueado, abrir em nova aba
-        const win2 = window.open('', '_blank');
-        if (win2) {
-            win2.document.write(cardsHTML);
-            win2.document.close();
-        } else {
-            alert('Por favor, permita pop-ups para este site e tente novamente.');
-        }
+    // Abrir em janela separada (ou em nova aba, se o navegador bloquear)
+    const win = window.open('', 'CartelasBingo', 'width=900,height=700,scrollbars=yes,resizable=yes') || window.open('', '_blank');
+    if (!win) {
+        alert('Por favor, permita pop-ups para este site e tente novamente.');
+        return;
     }
+    win.document.write(cardsHTML);
+    win.document.close();
+    const logo = logoDaCartela();
+    win.document.querySelectorAll('.center-cell img').forEach(img => img.src = logo);
+    win.focus();
+}
+
+// Logo pequeno, já embutido: sai na impressão sem depender da internet
+function logoDaCartela() {
+    const img = document.querySelector('#gameContainer img');
+    if (!img || !img.naturalWidth) return new URL('images/BingoBiblico.png', location.href).href;
+    const canvas = document.createElement('canvas');
+    canvas.width = 300;
+    canvas.height = 212;
+    canvas.getContext('2d').drawImage(img, 0, 0, 300, 212);
+    return canvas.toDataURL();
 }
 // ========== PASSA OU REPASSA ==========
 
