@@ -1723,7 +1723,7 @@
             </div>
             
             <!-- Versão do Sistema -->
-            <div class="version-tag">Versão 1.1.311226</div>
+            <div class="version-tag">Versão 1.2.311226</div>
         </div>
         
         <!-- ========== CONTAINER DOS JOGOS ========== -->
@@ -2086,6 +2086,13 @@
             document.getElementById('teamsConfig').style.display = 'none';
         }
         
+        // Recarregar ou fechar no meio de um jogo pede confirmação
+        window.addEventListener('beforeunload', (e) => {
+            if (window.currentMode === 'admin' && document.getElementById('gameContainer').children.length > 0) {
+                e.preventDefault();
+            }
+        });
+        
         // Força reset completo - volta para tela inicial (só Admin)
         function forceReset() {
             const popup = document.createElement('div');
@@ -2158,6 +2165,7 @@
             if (confirm('⚠️ Isso vai RESETAR as equipes configuradas.\nO Placar Geral será mantido.\n\nContinuar?')) {
                 closeAdminExitPopup();
                 sairDoModo();
+                esquecerBingo();
                 localStorage.removeItem('idacTeams');
                 location.reload();
             }
@@ -2168,6 +2176,7 @@
             if (confirm('⚠️ ATENÇÃO: Isso vai APAGAR TUDO!\n\n- Equipes configuradas\n- Placar Geral\n- Todo o progresso\n\nTem certeza?')) {
                 closeAdminExitPopup();
                 sairDoModo();
+                esquecerBingo();
                 localStorage.removeItem('idacTeams');
                 localStorage.removeItem('placarGeral');
                 location.reload();
@@ -2641,7 +2650,7 @@ let musicaSongs = [
     { title: "Não Pare", artist: "Midian Lima", emoji: "🚫🛑 🎣 🏃 💪 ❓ 👑 🙏 ⏩", hint: "Quem mandou largar a rede, quem mandou parar?", youtube: "DZmXM_6rMjM", startTime: 80 },
     { title: "Oceanos", artist: "Hillsong (Ana Nóbrega)", emoji: "🌊 🚶 🧭 🤝 👑 🙏 💪 ✨", hint: "Guia-me para que em Ti confie, sobre as águas caminhe", youtube: "rNA8QlQI_dI", startTime: 300 },
     { title: "Deus Está Aqui", artist: "Clássico", emoji: "👑 📍 💨 😮‍💨 ✅ ❤️ ✨ 🙏", hint: "Tão certo como o ar que eu respiro", youtube: "2Xs4Qq_wr3k", startTime: 15 },
-    { title: "A Casa É Sua", artist: "Casa Worship", emoji: "🏠 👑 📢 ⬆️ 🌊 ✨ 🙌 ❤️", hint: "Apareça, que o Teu nome cresça, enche este lugar", youtube: "x55BaAkPTDA", startTime: 120 },
+    { title: "A Casa É Sua", artist: "Casa Worship", emoji: "🏠 👑 📢 ⬆️ 🌊 ✨ 🙌 ❤️", hint: "Apareça, que o Teu nome cresça, enche este lugar", youtube: "5QHF5OQeFOs", startTime: 0 },
     { title: "Bondade de Deus", artist: "Isaias Saad", emoji: "💕 👑 ✨ 🎁 📅 🖐️ 🤲 😊", hint: "Tua graça nunca falha, todos os dias em tuas mãos", youtube: "mZ9yZYo9Mmk", startTime: 15 }
 ];
 
@@ -2825,10 +2834,10 @@ function renderMusicaRound() {
                         </button>
                     `).join('')}
                     <button class="btn btn-danger" onclick="musicaWrong()">❌ Ninguém</button>
+                    <button class="btn btn-secondary" onclick="musicaShowHint()">💡 Dica</button>
                 </div>
                 
                 <div style="display: none; gap: 20px; justify-content: center; margin-top: 30px;" id="musicaNext">
-                    <button class="btn btn-secondary" onclick="musicaShowHint()">💡 Dica</button>
                     <button class="btn btn-info" onclick="musicaNextRound()">➡️ Próxima Rodada</button>
                 </div>
             </div>
@@ -2896,7 +2905,9 @@ function updateScoreboardDisplay() {
 }
 
 function musicaWrong() {
-    Utils.showFeedback('wrong', '❌', 'Errou!');
+    clearInterval(musicaState.current.timer);
+    Utils.showFeedback('wrong', '❌', 'Ninguém acertou!');
+    musicaRevealAnswer();
 }
 
 function musicaShowHint() {
@@ -3244,6 +3255,37 @@ let bingoState = {
     bingosPerTeam: {} // { teamIndex: quantidade }
 };
 
+// O sorteio fica guardado neste computador: fechar ou recarregar não perde nada
+function guardarBingo() {
+    if (window.currentMode !== 'admin' || bingoState.sorteando) return;
+    Utils.save('bingo', {
+        sorteados: bingoState.drawnItems.map(item => item.id),
+        bingos: bingoState.bingosPerTeam
+    });
+}
+
+function bingoGuardado() {
+    const g = Utils.load('bingo');
+    return g && g.sorteados.length > 0 ? g : null;
+}
+
+function esquecerBingo() {
+    localStorage.removeItem('idac_bingo');
+}
+
+function continuarBingo() {
+    const g = bingoGuardado();
+    if (!g) return renderBingoSetup();
+    const sorteados = g.sorteados.map(id => bingoItems.find(item => item.id === id));
+    bingoState = {
+        drawnItems: sorteados,
+        currentItem: sorteados[sorteados.length - 1],
+        isPlaying: true,
+        bingosPerTeam: g.bingos
+    };
+    renderBingoPlay();
+}
+
 function loadBingoGame() {
     renderBingoSetup();
 }
@@ -3271,6 +3313,12 @@ function renderBingoSetup() {
                             ${bingoItems.length} itens disponíveis para sorteio
                         </p>
                     </div>
+                    
+                    ${bingoGuardado() ? `
+                        <button class="btn btn-success" onclick="continuarBingo()" style="width: 100%; margin-bottom: 15px;">
+                            ▶️ Continuar sorteio (${bingoGuardado().sorteados.length} de ${bingoItems.length})
+                        </button>
+                    ` : ''}
                     
                     <div style="display: flex; gap: 15px;">
                         <button class="btn btn-secondary" onclick="showMenu()" style="flex: 1;">← Voltar</button>
@@ -3303,6 +3351,7 @@ function startBingoGame() {
 }
 
 function renderBingoPlay() {
+    guardarBingo();
     document.getElementById('gameContainer').innerHTML = `
         <div class="game-screen active">
             <div class="game-header">
@@ -3629,6 +3678,7 @@ function confirmBingoExit() {
     } else {
         // Sem bingos - confirmar saída simples
         if (confirm('Tem certeza que deseja sair? O progresso do sorteio será perdido.')) {
+            esquecerBingo();
             showMenu();
         }
     }
@@ -3643,6 +3693,8 @@ function salvarESairBingo() {
     // Os pontos já foram adicionados ao placar geral quando cada bingo foi registrado
     // Apenas fechar e sair
     fecharPopupExitBingo();
+    
+    esquecerBingo();
     
     // Mostrar resumo
     const totalBingos = Object.values(bingoState.bingosPerTeam).reduce((a, b) => a + b, 0);
@@ -3666,6 +3718,7 @@ function descartarESairBingo() {
             }
         });
         salvarPlacarGeral();
+        esquecerBingo();
         
         fecharPopupExitBingo();
         showMenu();
@@ -4103,7 +4156,8 @@ function loadPassaQuestion() {
     
     passaState.current.usedQuestions.push(qIdx);
     passaState.current.currentQuestion = passaQuestions[qIdx];
-    passaState.current.turn = 0;
+    // Cada pergunta começa por uma equipe diferente
+    passaState.current.turn = (passaState.current.question - 1) % globalTeams.length;
     passaState.current.passed = false;
     passaState.current.repassed = false;
     
@@ -4169,7 +4223,7 @@ function renderPassaQuestion() {
                         </button>
                     `).join('')}
                 </div>
-                <div style="display: flex; gap: 15px; justify-content: center;">
+                <div style="display: flex; gap: 15px; justify-content: center;" id="passaVez">
                     <button class="btn btn-secondary" onclick="passaNextTeam()">➡️ Próxima Equipe</button>
                     <button class="btn btn-danger" onclick="passaShowAnswer()">👁️ Revelar Resposta</button>
                 </div>
@@ -4200,6 +4254,7 @@ function passaTeamCorrect(teamIndex) {
     
     document.getElementById('passaAnswer').style.display = 'block';
     document.getElementById('passaButtons').style.display = 'none';
+    document.getElementById('passaVez').style.display = 'none';
     document.getElementById('passaNext').style.display = 'flex';
     
 }
@@ -4217,6 +4272,7 @@ function updatePassaScoreboard() {
 function passaShowAnswer() {
     document.getElementById('passaAnswer').style.display = 'block';
     document.getElementById('passaButtons').style.display = 'none';
+    document.getElementById('passaVez').style.display = 'none';
     document.getElementById('passaNext').style.display = 'flex';
 }
 
@@ -4231,6 +4287,7 @@ function passaWrong() {
     
     document.getElementById('passaAnswer').style.display = 'block';
     document.getElementById('passaButtons').style.display = 'none';
+    document.getElementById('passaVez').style.display = 'none';
     document.getElementById('passaNext').style.display = 'flex';
 }
 
