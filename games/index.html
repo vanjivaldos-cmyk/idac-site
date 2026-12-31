@@ -472,6 +472,14 @@
             display: flex !important;
         }
         
+        /* Na Projeção, --tela é a altura da tela já com o ajuste de tamanho */
+        body.projection-mode .app-container,
+        body.projection-mode .menu-screen,
+        body.projection-mode .game-screen { min-height: var(--tela, 100vh); }
+        
+        /* Espaço para o selo não cobrir botões no fim da tela */
+        body.admin-mode .app-container { padding-bottom: 90px; }
+        
         /* Admin controls in games */
         .admin-controls {
             background: rgba(220, 38, 38, 0.2);
@@ -1921,6 +1929,7 @@
                 case 'ordemQuem':
                     abrirTelaDeJogo();
                     showQuemDrawOrderProjection(data.teamsOrder, data.teams);
+                    ajustarProjecao();
                     break;
                 case 'bingo':
                     mostrarBingoNaProjecao();
@@ -1970,6 +1979,38 @@
         
         // ----- Lado da Projeção -----
         
+        // Aumenta ou diminui a tela para caber inteira no telão, sem rolar
+        let ajusteAtual = 1;
+        let eraBingo = false;
+        function ajustarProjecao() {
+            if (window.currentMode !== 'projection') return;
+            const app = document.querySelector('.app-container');
+            const aplicar = (z) => {
+                ajusteAtual = z;
+                app.style.zoom = z;
+                app.style.setProperty('--tela', (window.innerHeight / z) + 'px');
+            };
+            if (window.innerWidth <= 768) {
+                app.style.zoom = '';
+                app.style.removeProperty('--tela');
+                return;
+            }
+            let z = Math.max(1, Math.min(window.innerWidth / 1366, window.innerHeight / 768));
+            // No bingo o tamanho não volta a crescer, para não pular durante o sorteio
+            const bingo = !!document.getElementById('bingoSorteados');
+            if (bingo && eraBingo) z = Math.min(z, ajusteAtual);
+            eraBingo = bingo;
+            aplicar(z);
+            while (z > 0.5 && document.documentElement.scrollHeight > window.innerHeight + 2) {
+                z -= 0.05;
+                aplicar(z);
+            }
+        }
+        window.addEventListener('resize', () => {
+            eraBingo = false;
+            ajustarProjecao();
+        });
+        
         function abrirTelaDeJogo() {
             document.body.classList.add('projection-playing');
             document.getElementById('menuScreen').classList.add('hidden');
@@ -1983,12 +2024,14 @@
                 container.innerHTML = '';
                 document.body.classList.remove('projection-playing');
                 document.getElementById('menuScreen').classList.remove('hidden');
+                ajustarProjecao();
                 return;
             }
             abrirTelaDeJogo();
             const nova = document.createElement('div');
             nova.innerHTML = html;
             igualarFilhos(container, nova);
+            ajustarProjecao();
             rolarSorteados();
         }
         
@@ -2064,6 +2107,7 @@
             }
             
             container.innerHTML = html;
+            ajustarProjecao();
         }
         
         function checkMode() {
@@ -2075,6 +2119,7 @@
             enviar('tela', { html: '' });
             sessionStorage.removeItem('idacMode');
             window.currentMode = null;
+            document.querySelector('.app-container').style.cssText = '';
         }
         
         function resetMode() {
@@ -2095,6 +2140,7 @@
         
         // Força reset completo - volta para tela inicial (só Admin)
         function forceReset() {
+            closeAdminExitPopup();
             const popup = document.createElement('div');
             popup.id = 'adminExitPopup';
             popup.style.cssText = `
@@ -2197,7 +2243,8 @@
         
         // Área de toque no canto superior esquerdo (100x100 pixels)
         document.addEventListener('click', function(e) {
-            if (e.clientX < 100 && e.clientY < 100) {
+            // Botões e teclado (Enter/Espaço) não contam como toque no canto
+            if (e.detail > 0 && !e.target.closest('button') && e.clientX < 100 && e.clientY < 100) {
                 tapCount++;
                 if (tapCount >= 3) {
                     forceReset();
