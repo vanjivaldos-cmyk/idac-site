@@ -1019,7 +1019,7 @@
         
         .team-name {
             font-size: 0.8rem;
-            color: var(--text-secondary);
+            color: inherit;
             margin-bottom: 5px;
         }
         
@@ -1053,6 +1053,8 @@
             transition: all 0.3s;
             display: inline-flex;
             align-items: center;
+            justify-content: center;
+            text-align: center;
             gap: 10px;
             text-transform: uppercase;
             letter-spacing: 2px;
@@ -1341,7 +1343,7 @@
         
         .final-score-label {
             font-size: 1rem;
-            color: var(--text-secondary);
+            color: inherit;
             margin-bottom: 10px;
         }
         
@@ -1366,6 +1368,11 @@
             .feedback-text { font-size: 2.5rem; }
             .winner-title { font-size: 2.5rem; }
             .final-score-value { font-size: 3rem; }
+        }
+        
+        /* A coluna de prêmios não cobre o valor da pergunta */
+        @media (min-width: 1251px) {
+            .milhao-banner { padding-right: 220px !important; }
         }
         
         @media (max-width: 1250px) {
@@ -4159,9 +4166,9 @@ function renderPassaSetup() {
                     <div style="background: rgba(255, 20, 147, 0.1); border: 2px solid var(--accent-pink); border-radius: 15px; padding: 20px; margin-bottom: 20px;">
                         <h3 style="color: var(--accent-pink); margin-bottom: 10px;">📋 Regras</h3>
                         <p style="color: var(--text-secondary); line-height: 1.6; font-size: 0.9rem;">
-                            • Equipe 1 recebe a pergunta primeiro<br>
-                            • Se não souber, pode "PASSAR" para a Equipe 2<br>
-                            • Se a Equipe 2 não souber, pode "REPASSAR" de volta<br>
+                            • Cada pergunta começa por uma equipe<br>
+                            • Se não souber, pode "PASSAR" para a próxima<br>
+                            • Se a próxima não souber, pode "REPASSAR" de volta<br>
                             • Quem errar por último paga o "castigo"!
                         </p>
                     </div>
@@ -5171,7 +5178,7 @@ function renderMilhaoQuestion() {
             </div>
             
             <!-- Banner da Equipe Atual -->
-            <div style="background: ${teamColor.color}; padding: 15px 25px; margin: 0 0 20px 0; border-radius: 15px; display: flex; align-items: center; justify-content: space-between; ${teamColor.textColor ? 'color:' + teamColor.textColor : 'color: white'}">
+            <div class="milhao-banner" style="background: ${teamColor.color}; padding: 15px 25px; margin: 0 0 20px 0; border-radius: 15px; display: flex; align-items: center; justify-content: space-between; ${teamColor.textColor ? 'color:' + teamColor.textColor : 'color: white'}">
                 <div style="display: flex; align-items: center; gap: 15px;">
                     <span style="font-size: 2rem;">🎯</span>
                     <div>
@@ -6403,10 +6410,10 @@ function renderQuemRound() {
                                     ">${i + 1}</span>
                                     <span style="
                                         font-size: 1.1rem;
-                                        color: ${i <= quemState.current.hintIndex ? 'var(--text-primary)' : 'transparent'};
-                                        text-shadow: ${i <= quemState.current.hintIndex ? 'none' : '0 0 8px rgba(255,255,255,0.5)'};
+                                        color: ${i <= quemState.current.hintIndex ? 'var(--text-primary)' : 'rgba(255,255,255,0.3)'};
+                                        
                                         flex: 1;
-                                    ">${hint}</span>
+                                    ">${i <= quemState.current.hintIndex ? hint : '•••'}</span>
                                     <span style="font-size: 0.7rem; color: var(--text-secondary); opacity: 0.7;">
                                         ${getShortName(teamForHint)}
                                     </span>
