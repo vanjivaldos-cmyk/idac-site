@@ -20,7 +20,7 @@
   // formulários
   var previa=window.IDAC_PREVIA;
   function linhasDe(f){var l=[];f.querySelectorAll('input,select,textarea').forEach(function(c){
-    if(!c.name||c.name[0]==='_'||c.hasAttribute('data-sem-whats')||c.type==='checkbox'||c.type==='hidden'||(c.type==='radio'&&!c.checked)||!c.value)return;l.push(c.name+': '+c.value)});return l}
+    if(!c.name||c.disabled||c.name[0]==='_'||c.hasAttribute('data-sem-whats')||c.type==='checkbox'||c.type==='hidden'||(c.type==='radio'&&!c.checked)||!c.value)return;l.push(c.name+': '+c.value)});return l}
   function textoMail(f){return linhasDe(f).join('\n')}
   document.querySelectorAll('form.form-mail').forEach(function(f){
     var para=f.dataset.mail, ass=f.dataset.assunto;
