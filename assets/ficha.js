@@ -7,12 +7,7 @@
   var ok=document.querySelector('.enviada'), caixa=f.querySelector('#anti-robo');
   var rotulo=bt.textContent, token='', quadro=null;
 
-  // campos da vida religiosa só abrem com a autorização
-  var rel=f.querySelector('#religioso');
-  function abreRel(){if(rel) f.querySelectorAll('[data-religioso]').forEach(function(c){c.disabled=!rel.checked})}
-  if(rel) rel.addEventListener('change',abreRel);
   f.addEventListener('input',function(e){e.target.classList.remove('campo-erro')});
-  abreRel();
 
   // anti-robô: invisível; só aparece se a Cloudflare pedir o clique
   if(!previa&&C.turnstileSiteKey){
@@ -37,6 +32,9 @@
     });
     var sx=f.querySelector('[name=Sexo]:checked'); if(sx) d.sexo=sx.value[0];
     var tf=f.querySelector('[name="Tem filhos?"]:checked'); if(tf) d.temFilhos=tf.value==='Sim';
+    // uma caixa só, que vale pelas três autorizações. Mudou o texto dela na página? Mude também o
+    // código aqui e em TERMOS_DO_SITE, no Gestão: é ele que prova o que a pessoa aceitou.
+    d.termo='site-v2'; d.whatsapp=d.religioso=d.aceite;
     return d;
   }
   function erro(msg,campo,comWhats){
@@ -55,7 +53,7 @@
     }).then(function(r){
       return r.json().catch(function(){return {}}).then(function(j){if(r.status===201&&j.ok===true) return; throw j});
     }).then(function(){
-      f.hidden=true; ok.hidden=false; f.reset(); abreRel(); ok.focus(); ok.scrollIntoView({block:'center'});
+      f.hidden=true; ok.hidden=false; f.reset(); ok.focus(); ok.scrollIntoView({block:'center'});
     }).catch(function(j){
       if(j&&j.erro==='dados-invalidos'&&j.campo) erro(j.mensagem,j.campo);
       else if(j&&j.erro==='anti-robo') erro('Não enviada. Confirme que você não é um robô e toque em enviar de novo.',null,true);
