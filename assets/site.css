@@ -200,6 +200,19 @@ input:focus,select:focus,textarea:focus{outline:0;border-color:#c8a35a;box-shado
 .btn-ficha-sec{background:#fff;color:#2b2618;border:1px solid #e6e0d0;border-radius:4px;padding:13px 22px;font:600 15px 'Source Sans 3',sans-serif;cursor:pointer}
 .btn-ficha-sec:hover{border-color:#b8912f}
 .ficha .aviso-previa{max-width:640px;margin:0 auto 12px}
+.ficha .marca-sim{grid-column:1/-1;display:flex;gap:10px;align-items:flex-start;font-size:15px;color:#2b2618}
+.ficha .marca-sim input{width:auto;margin-top:4px;flex:none}
+.ficha .dica{color:#6e6552}
+.ficha input:disabled{opacity:.5;cursor:not-allowed}
+.ficha #anti-robo{max-width:640px;margin:0 auto;display:flex;justify-content:center}
+.ficha #anti-robo.pedindo{margin-bottom:14px}
+.ficha .aviso-erro{max-width:640px;margin:0 auto 14px;background:#fbeceb;border:1px solid #d9a19c;color:#7a231b;border-radius:4px;padding:12px 16px;font-size:15.5px}
+.ficha .campo-erro{border-color:#a3332a!important}
+.ficha [hidden]{display:none!important}
+.ficha .enviada{max-width:640px;margin:0 auto;background:#fff;border:1px solid #b8912f;border-radius:8px;padding:34px 22px;text-align:center;font-size:17px}
+.ficha .enviada-t{font-family:Cinzel,serif;font-weight:600;font-size:24px;color:#8a6a1c;margin:0 0 8px}
+.ficha .enviada .btn-ficha-sec{margin-top:12px}
+.btn-ficha:disabled{opacity:.6;cursor:wait}
 .ficha-nota{text-align:center;font-size:13.5px;color:#6e6552;margin:14px 0 0}
 .ficha-rodape{background:#121008;border-top:3px solid #b8912f;color:#e9d9a8;font-family:Cinzel,serif;font-size:12.5px;letter-spacing:.06em;text-align:center;padding:16px 14px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 @media (max-width:900px){
