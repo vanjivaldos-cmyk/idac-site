@@ -1,4 +1,4 @@
-/* Ficha de cadastro (fichademembro e visitante): envia para o DABAR Gestão.
+/* Ficha de cadastro (fichademembro): envia para o DABAR Gestão.
    A pessoa só vê "enviada" depois que o Gestão confirma que gravou (201). */
 (function(){
   var f=document.querySelector('form.form-gestao'); if(!f) return;
@@ -11,12 +11,8 @@
   var rel=f.querySelector('#religioso');
   function abreRel(){if(rel) f.querySelectorAll('[data-religioso]').forEach(function(c){c.disabled=!rel.checked})}
   if(rel) rel.addEventListener('change',abreRel);
-  // horário só para quem quer visita
-  var qv=f.querySelector('[data-campo=querVisita]'), sv=f.querySelector('[data-se-visita]');
-  function abreVisita(){if(sv) sv.hidden=!qv.checked}
-  f.addEventListener('change',abreVisita);
   f.addEventListener('input',function(e){e.target.classList.remove('campo-erro')});
-  abreRel(); abreVisita();
+  abreRel();
 
   // anti-robô: invisível; só aparece se a Cloudflare pedir o clique
   if(!previa&&C.turnstileSiteKey){
@@ -41,7 +37,6 @@
     });
     var sx=f.querySelector('[name=Sexo]:checked'); if(sx) d.sexo=sx.value[0];
     var tf=f.querySelector('[name="Tem filhos?"]:checked'); if(tf) d.temFilhos=tf.value==='Sim';
-    if(!d.querVisita) delete d.melhorHorario;
     return d;
   }
   function erro(msg,campo,comWhats){
@@ -60,7 +55,7 @@
     }).then(function(r){
       return r.json().catch(function(){return {}}).then(function(j){if(r.status===201&&j.ok===true) return; throw j});
     }).then(function(){
-      f.hidden=true; ok.hidden=false; f.reset(); abreRel(); abreVisita(); ok.focus(); ok.scrollIntoView({block:'center'});
+      f.hidden=true; ok.hidden=false; f.reset(); abreRel(); ok.focus(); ok.scrollIntoView({block:'center'});
     }).catch(function(j){
       if(j&&j.erro==='dados-invalidos'&&j.campo) erro(j.mensagem,j.campo);
       else if(j&&j.erro==='anti-robo') erro('Não enviada. Confirme que você não é um robô e toque em enviar de novo.',null,true);
