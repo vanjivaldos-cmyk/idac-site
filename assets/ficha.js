@@ -7,12 +7,18 @@
   var ok=document.querySelector('.enviada'), caixa=f.querySelector('#anti-robo');
   var rotulo=bt.textContent, token='', quadro=null;
 
-  // campos da vida religiosa só abrem com a autorização
-  var rel=f.querySelector('#religioso');
-  function abreRel(){if(rel) f.querySelectorAll('[data-religioso]').forEach(function(c){c.disabled=!rel.checked})}
-  if(rel) rel.addEventListener('change',abreRel);
-  f.addEventListener('input',function(e){e.target.classList.remove('campo-erro')});
-  abreRel();
+  // vida religiosa: escreveu em algum campo, a autorização vira obrigatória. A ficha só sai
+  // com a caixa marcada ou com esses campos em branco: nada se perde sem a pessoa perceber.
+  var rel=f.querySelector('#religioso'), relAviso=f.querySelector('#religioso-aviso');
+  function confereRel(){
+    var falta=!rel.checked&&Array.prototype.some.call(f.querySelectorAll('[data-religioso]'),function(c){return c.value.trim()!==''});
+    rel.setCustomValidity(falta?'Marque para enviar os dados da vida religiosa, ou deixe esses campos em branco.':'');
+    relAviso.hidden=!falta; rel.parentNode.classList.toggle('pedindo',falta);
+  }
+  f.addEventListener('input',function(e){e.target.classList.remove('campo-erro');confereRel()});
+  f.addEventListener('change',confereRel);
+  window.addEventListener('pageshow',confereRel); // voltou para a página com a ficha já preenchida
+  confereRel();
 
   // anti-robô: invisível; só aparece se a Cloudflare pedir o clique
   if(!previa&&C.turnstileSiteKey){
@@ -45,7 +51,7 @@
     if(c){c.classList.add('campo-erro');c.focus();c.scrollIntoView({block:'center'})} else {er.focus();er.scrollIntoView({block:'center'})}
   }
   function envia(){
-    if(bt.disabled||!f.reportValidity()) return;
+    confereRel(); if(bt.disabled||!f.reportValidity()) return;
     er.hidden=true; bw.hidden=true;
     if(previa){erro('Prévia: está tudo certo, mas nada foi enviado.');return}
     bt.disabled=true; bt.textContent='Enviando...';
@@ -55,7 +61,7 @@
     }).then(function(r){
       return r.json().catch(function(){return {}}).then(function(j){if(r.status===201&&j.ok===true) return; throw j});
     }).then(function(){
-      f.hidden=true; ok.hidden=false; f.reset(); abreRel(); ok.focus(); ok.scrollIntoView({block:'center'});
+      f.hidden=true; ok.hidden=false; f.reset(); confereRel(); ok.focus(); ok.scrollIntoView({block:'center'});
     }).catch(function(j){
       if(j&&j.erro==='dados-invalidos'&&j.campo) erro(j.mensagem,j.campo);
       else if(j&&j.erro==='anti-robo') erro('Não enviada. Confirme que você não é um robô e toque em enviar de novo.',null,true);
